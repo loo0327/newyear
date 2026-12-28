@@ -28,12 +28,12 @@
     z-index: 5; pointer-events: none;
   }
 
-  /* 启动页：暗夜国潮 */
+  /* 启动页 */
   #startScreen {
     position: fixed; inset: 0; z-index: 300;
     display: flex; flex-direction: column;
     align-items: center; justify-content: center;
-    gap: 24px; padding: 24px;
+    gap: 22px; padding: 24px;
     background:
       radial-gradient(circle at 50% 24%, rgba(150,20,30,.34), transparent 48%),
       radial-gradient(circle at 50% 100%, rgba(190,130,40,.14), transparent 55%),
@@ -46,10 +46,8 @@
       repeating-linear-gradient(45deg, rgba(230,185,100,.045) 0 1px, transparent 1px 18px),
       repeating-linear-gradient(-45deg, rgba(230,185,100,.045) 0 1px, transparent 1px 18px);
   }
-  /* 极简金线窗花 */
   .corner-ornament {
-    position: absolute; width: 110px; height: 110px; pointer-events: none;
-    opacity: .55;
+    position: absolute; width: 110px; height: 110px; pointer-events: none; opacity: .55;
   }
   .corner-ornament.tl { top: 18px; left: 18px; border-top: 1px solid #c9a45c; border-left: 1px solid #c9a45c; }
   .corner-ornament.tr { top: 18px; right: 18px; border-top: 1px solid #c9a45c; border-right: 1px solid #c9a45c; }
@@ -59,8 +57,7 @@
   .seal {
     position: relative; z-index: 4;
     width: 86px; height: 86px;
-    border: 2px solid #b8322a;
-    color: #d84a3a;
+    border: 2px solid #b8322a; color: #d84a3a;
     display: flex; align-items: center; justify-content: center;
     font-family: "KaiTi","STKaiti",serif;
     font-size: 40px; font-weight: 900;
@@ -79,19 +76,24 @@
   .start-sub {
     position: relative; z-index: 4;
     font-family: "KaiTi","STKaiti",serif;
-    font-size: 13px; color: rgba(230,200,150,.55);
-    letter-spacing: 4px;
-    margin-top: -14px;
+    font-size: 13px; color: rgba(230,200,150,.58);
+    letter-spacing: 3px; margin-top: -12px;
+  }
+  .defrost-tag {
+    position: relative; z-index: 4;
+    font-size: 12px; color: rgba(255, 215, 130, .78);
+    background: rgba(120, 14, 20, .45);
+    border: 1px solid rgba(212, 175, 98, .45);
+    padding: 5px 14px; border-radius: 999px;
+    letter-spacing: 1px;
   }
 
-  /* 烫金按钮 */
   #starBtn {
     position: relative; z-index: 5;
     display: flex; align-items: center; justify-content: center;
     gap: 12px; min-width: 220px; min-height: 54px;
     padding: 15px 34px;
-    border: 1px solid #d4af62;
-    border-radius: 4px;
+    border: 1px solid #d4af62; border-radius: 4px;
     background: linear-gradient(180deg, #2a0a0c 0%, #4a1013 55%, #240708 100%);
     color: #f4dca6; font-size: 19px; font-weight: 900;
     font-family: "KaiTi","STKaiti",serif; letter-spacing: 4px;
@@ -100,8 +102,7 @@
   }
   #starBtn::after {
     content: ""; position: absolute; inset: 4px;
-    border: 1px solid rgba(212,175,98,.35);
-    pointer-events: none;
+    border: 1px solid rgba(212,175,98,.35); pointer-events: none;
   }
   #starBtn:active { transform: translateY(2px) scale(.98); }
 
@@ -125,7 +126,7 @@
   }
   @keyframes introChar { to { opacity: 1; transform: translateY(0); } }
 
-  /* 主场景：深墨夜空 */
+  /* 主场景 */
   #mainScene {
     position: fixed; inset: 0; z-index: 10;
     display: none;
@@ -188,15 +189,13 @@
   }
   @keyframes flipIn { to { transform: perspective(500px) rotateX(0); opacity: 1; } }
 
-  /* 主按钮：黑金印章风，不再是彩虹色 */
   #btn {
     position: fixed; z-index: 50; min-height: 48px; padding: 14px 28px;
     font-weight: 900; cursor: pointer;
     color: #f4dca6;
     border: 1px solid #d4af62;
     background: linear-gradient(180deg, rgba(42,10,12,.92), rgba(30,6,8,.92));
-    font-family: "KaiTi","STKaiti",serif;
-    letter-spacing: 2px;
+    font-family: "KaiTi","STKaiti",serif; letter-spacing: 2px;
     box-shadow: 0 0 18px rgba(210,150,60,.32), inset 0 0 14px rgba(210,150,60,.12);
     opacity: 0; pointer-events: none; transition: opacity .35s ease;
   }
@@ -213,7 +212,21 @@
   }
   .hint.show { opacity: 1; }
 
-  /* 第二幕：夜色乡村剪影 + 老屋 + 木门 */
+  /* 解封歌词碎片 */
+  .lyricFloat {
+    position: fixed; z-index: 16; pointer-events: none;
+    font-family: "KaiTi","STKaiti",serif;
+    font-size: 14px; color: rgba(255, 220, 140, .48);
+    text-shadow: 0 0 10px rgba(255, 180, 60, .5);
+    white-space: nowrap;
+    animation: lyricRise 4.2s ease-out forwards;
+  }
+  @keyframes lyricRise {
+    0% { opacity: 0; transform: translateY(16px) scale(.94); }
+    20% { opacity: .85; }
+    100% { opacity: 0; transform: translateY(-72px) scale(1.03); }
+  }
+ /* ================= 第二幕：夜色乡村老屋插画感 ================= */
   #stage2 {
     position: fixed; inset: 0; z-index: 200;
     display: none; overflow: hidden; background: #05060c;
@@ -227,65 +240,23 @@
     transition: transform 1s cubic-bezier(.22,.85,.3,1), filter 1s ease;
   }
   #stage2.zoom .village-scene {
-    transform: scale(1.6) translateY(2%);
-    filter: brightness(.86) saturate(.9);
+    transform: scale(1.58) translateY(2%);
+    filter: brightness(.9) saturate(.94);
   }
 
-  .village-scene::before {
-    content: ""; position: absolute; inset: 0;
-    background:
-      radial-gradient(circle at 50% 10%, #141c30, #070912 62%, #020308 100%);
+  .village-svg {
+    position: absolute; inset: 0;
+    width: 100%; height: 100%;
+    display: block;
   }
-  /* 远山剪影 */
-  .far-hills {
-    position: absolute; left: -5%; right: -5%; bottom: 26%; height: 22%;
-    background: #0a0f1c;
-    clip-path: polygon(0 100%, 8% 55%, 18% 78%, 30% 40%, 42% 70%, 55% 34%, 68% 66%, 80% 44%, 92% 72%, 100% 100%);
-    opacity: .8; z-index: 1;
-  }
-  .roof {
-    position: absolute; left: 6%; right: 6%; top: 16%; height: 11%;
-    background: linear-gradient(180deg, #9aa6bb, #556177);
-    clip-path: polygon(2% 100%, 50% 0, 98% 100%);
-    z-index: 3;
-  }
-  .house-wall {
-    position: absolute; left: 10%; right: 10%; top: 26%; bottom: 24%;
-    background:
-      repeating-linear-gradient(0deg, rgba(0,0,0,.16) 0 2px, transparent 2px 22px),
-      linear-gradient(180deg, #35261e 0%, #22160f 62%, #140d09 100%);
-    border-top: 5px solid #120b07; z-index: 2;
-    box-shadow: 0 12px 40px rgba(0,0,0,.85);
-  }
-  .snow-ground {
-    position: absolute; left: 0; right: 0; bottom: 0; height: 24%;
-    background: linear-gradient(180deg, #58647c 0%, #333c50 55%, #1a202d 100%); z-index: 4;
-  }
-  .chunlian {
-    position: absolute; top: 33%; width: 28px; padding: 10px 3px;
-    background: #7d0f16; color: #d9b96a; font-weight: 900;
-    font-family: "KaiTi","STKaiti",serif; writing-mode: vertical-rl; text-align: center;
-    letter-spacing: 3px; font-size: 13px; border: 1px solid rgba(217,185,106,.55);
-    box-shadow: 0 0 10px rgba(120,10,10,.5); z-index: 6;
-  }
-  .chunlian.left { left: 20%; }
-  .chunlian.right { right: 20%; }
-
-  .lantern2 {
-    position: absolute; top: 27%; width: 34px; height: 44px; border-radius: 50% / 42%;
-    background: radial-gradient(circle at 35% 30%, #d44a3a, #8a0e0e 68%, #3a0202);
-    box-shadow: 0 0 20px rgba(200,40,30,.85); border: 1px solid rgba(217,185,106,.6); z-index: 6;
-  }
-  .lantern2.l { left: 25%; }
-  .lantern2.r { right: 25%; }
 
   #doorBtn {
     position: absolute; left: 50%; top: 58%;
     transform: translate(-50%, -50%);
-    width: 42vw; max-width: 240px; height: 42vh; max-height: 350px;
-    border: 5px solid #170b06; border-radius: 5px 5px 2px 2px;
+    width: 38vw; max-width: 220px; height: 40vh; max-height: 330px;
+    border: 5px solid #160a05; border-radius: 5px 5px 2px 2px;
     background: transparent; cursor: pointer; padding: 0; z-index: 8;
-    box-shadow: 0 0 44px rgba(0,0,0,.92), 0 0 24px rgba(255,70,40,.18);
+    box-shadow: 0 0 44px rgba(0,0,0,.9), 0 0 24px rgba(255,70,40,.18);
     overflow: hidden; pointer-events: auto;
   }
   .door-panel {
@@ -322,7 +293,7 @@
   #doorBtn.open .door-knocker { opacity: 0; transform: translate(-50%,-50%) scale(.4); }
   .door-fu {
     position: absolute; left: 50%; top: 18%; transform: translateX(-50%);
-    font-family: "KaiTi","STKaiti",serif; font-size: 30px; font-weight: 900;
+    font-family: "KaiTi","STKaiti",serif; font-size: 28px; font-weight: 900;
     color: #d9b96a; text-shadow: 0 0 10px rgba(200,80,20,.7); z-index: 3;
     transition: opacity .35s ease;
   }
@@ -336,7 +307,7 @@
   #stage2.zoom #doorGlow { opacity: 1; }
 
   #endBanner {
-    position: absolute; left: 50%; top: 47%;
+    position: absolute; left: 50%; top: 46%;
     transform: translate(-50%, -50%) scale(.75);
     z-index: 12; pointer-events: none;
     padding: 18px 28px;
@@ -347,17 +318,12 @@
     color: #f4dca6;
     font-family: "KaiTi","STKaiti",serif;
     font-size: clamp(1.2rem, 4.6vw, 1.8rem);
-    font-weight: 900;
-    letter-spacing: 3px;
-    text-align: center;
+    font-weight: 900; letter-spacing: 3px; text-align: center;
     opacity: 0;
     transition: opacity .6s ease, transform .7s cubic-bezier(.2,1.3,.4,1);
     white-space: nowrap;
   }
-  #endBanner.show {
-    opacity: 1;
-    transform: translate(-50%, -50%) scale(1);
-  }
+  #endBanner.show { opacity: 1; transform: translate(-50%, -50%) scale(1); }
 
   .goldDust {
     position: fixed; top: -20px; z-index: 13; pointer-events: none;
@@ -386,6 +352,7 @@
   <div class="seal">岁</div>
   <div class="start-title">新 岁 嘉 平</div>
   <div class="start-sub">2027 · 跨年夜</div>
+  <div class="defrost-tag">🎵 刘德华已解封 95%…</div>
   <button id="starBtn" type="button">点我放烟花</button>
 </div>
 
@@ -405,19 +372,96 @@
 </div>
 
 <button id="btn" type="button">启岁</button>
-<div class="hint" id="hint">点击屏幕亦可升空烟花</div>
+<div class="hint" id="hint">点击屏幕任意处，烟花自底升空</div>
 
 <!-- 第二幕 -->
 <div id="stage2">
   <div class="village-scene">
-    <div class="far-hills"></div>
-    <div class="roof"></div>
-    <div class="house-wall"></div>
-    <div class="chunlian left">岁岁平安福满门</div>
-    <div class="chunlian right">年年顺景财源广</div>
-    <div class="lantern2 l"></div>
-    <div class="lantern2 r"></div>
-    <div class="snow-ground"></div>
+    <svg class="village-svg" viewBox="0 0 390 700" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <linearGradient id="skyG" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#0d1528"/>
+          <stop offset="55%" stop-color="#080c18"/>
+          <stop offset="100%" stop-color="#04050a"/>
+        </linearGradient>
+        <linearGradient id="snowG" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#4e5a72"/>
+          <stop offset="60%" stop-color="#2c3447"/>
+          <stop offset="100%" stop-color="#151a26"/>
+        </linearGradient>
+        <linearGradient id="wallG" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#3a2a21"/>
+          <stop offset="60%" stop-color="#231710"/>
+          <stop offset="100%" stop-color="#150d08"/>
+        </linearGradient>
+        <linearGradient id="roofG" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#aeb9cd"/>
+          <stop offset="100%" stop-color="#5a657b"/>
+        </linearGradient>
+        <radialGradient id="lampGlow" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#ffb45a" stop-opacity=".85"/>
+          <stop offset="100%" stop-color="#ffb45a" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+
+      <rect width="390" height="700" fill="url(#skyG)"/>
+      <circle cx="310" cy="92" r="26" fill="#e8dfc2" opacity=".82"/>
+      <circle cx="310" cy="92" r="36" fill="#e8dfc2" opacity=".08"/>
+      <path d="M0 360 Q60 290 120 340 T250 320 T390 350 L390 440 L0 440 Z" fill="#0b101d"/>
+      <path d="M0 400 Q80 340 160 380 T320 370 T390 390 L390 470 L0 470 Z" fill="#080b14"/>
+
+      <path d="M48 280 L342 280 L332 500 L58 500 Z" fill="url(#wallG)"/>
+      <path d="M62 310 L328 310 M64 356 L326 356 M66 402 L324 402 M68 448 L322 448" stroke="#120a06" stroke-width="2" opacity=".55"/>
+      <path d="M94 286 L88 494 M152 284 L148 496 M238 284 L242 496 M296 286 L302 494" stroke="#120a06" stroke-width="1.4" opacity=".35"/>
+
+      <path d="M22 282 Q50 250 90 242 Q195 206 300 242 Q340 250 368 282 L350 292 Q195 258 40 292 Z" fill="url(#roofG)"/>
+      <path d="M22 282 Q45 246 90 240 M368 282 Q345 246 300 240" stroke="#dfe7f5" stroke-width="3" fill="none" opacity=".8" stroke-linecap="round"/>
+      <path d="M80 262 L76 282 M120 250 L118 274 M160 242 L158 268 M200 238 L200 264 M240 242 L242 268 M280 250 L282 274 M320 262 L324 282" stroke="#2b3346" stroke-width="2" opacity=".65"/>
+
+      <rect x="286" y="196" width="22" height="58" fill="#241710"/>
+      <rect x="280" y="188" width="34" height="12" rx="3" fill="#8d99b0"/>
+      <path d="M297 182 Q290 162 302 148 Q312 136 304 118" stroke="#c9d3e6" stroke-width="4" fill="none" opacity=".25" stroke-linecap="round"/>
+
+      <rect x="78" y="332" width="54" height="58" rx="3" fill="#140b07" stroke="#5d3a1e" stroke-width="3"/>
+      <path d="M105 332 L105 390 M78 361 L132 361" stroke="#5d3a1e" stroke-width="2.5"/>
+      <rect x="84" y="338" width="18" height="17" fill="#ffb85a" opacity=".32"/>
+      <rect x="108" y="366" width="18" height="18" fill="#ffb85a" opacity=".28"/>
+
+      <rect x="258" y="332" width="54" height="58" rx="3" fill="#140b07" stroke="#5d3a1e" stroke-width="3"/>
+      <path d="M285 332 L285 390 M258 361 L312 361" stroke="#5d3a1e" stroke-width="2.5"/>
+      <rect x="264" y="338" width="18" height="17" fill="#ffb85a" opacity=".25"/>
+
+      <rect x="146" y="318" width="20" height="118" rx="2" fill="#8e1118" stroke="#d9b96a" stroke-width="1.4"/>
+      <rect x="224" y="318" width="20" height="118" rx="2" fill="#8e1118" stroke="#d9b96a" stroke-width="1.4"/>
+      <text x="156" y="340" font-size="12" fill="#e8cb85" text-anchor="middle" font-family="KaiTi,STKaiti,serif">岁</text>
+      <text x="156" y="360" font-size="12" fill="#e8cb85" text-anchor="middle" font-family="KaiTi,STKaiti,serif">岁</text>
+      <text x="156" y="380" font-size="12" fill="#e8cb85" text-anchor="middle" font-family="KaiTi,STKaiti,serif">平</text>
+      <text x="156" y="400" font-size="12" fill="#e8cb85" text-anchor="middle" font-family="KaiTi,STKaiti,serif">安</text>
+      <text x="234" y="340" font-size="12" fill="#e8cb85" text-anchor="middle" font-family="KaiTi,STKaiti,serif">年</text>
+      <text x="234" y="360" font-size="12" fill="#e8cb85" text-anchor="middle" font-family="KaiTi,STKaiti,serif">年</text>
+      <text x="234" y="380" font-size="12" fill="#e8cb85" text-anchor="middle" font-family="KaiTi,STKaiti,serif">顺</text>
+      <text x="234" y="400" font-size="12" fill="#e8cb85" text-anchor="middle" font-family="KaiTi,STKaiti,serif">景</text>
+
+      <line x1="112" y1="292" x2="112" y2="322" stroke="#d9b96a" stroke-width="1.4"/>
+      <ellipse cx="112" cy="336" rx="15" ry="19" fill="#b01a1a"/>
+      <ellipse cx="112" cy="336" rx="8" ry="19" fill="#d63a2a" opacity=".65"/>
+      <rect x="106" y="315" width="12" height="5" rx="1" fill="#d9b96a"/>
+      <rect x="106" y="352" width="12" height="5" rx="1" fill="#d9b96a"/>
+      <circle cx="112" cy="336" r="30" fill="url(#lampGlow)"/>
+
+      <line x1="276" y1="292" x2="276" y2="322" stroke="#d9b96a" stroke-width="1.4"/>
+      <ellipse cx="276" cy="336" rx="15" ry="19" fill="#b01a1a"/>
+      <ellipse cx="276" cy="336" rx="8" ry="19" fill="#d63a2a" opacity=".65"/>
+      <rect x="270" y="315" width="12" height="5" rx="1" fill="#d9b96a"/>
+      <rect x="270" y="352" width="12" height="5" rx="1" fill="#d9b96a"/>
+      <circle cx="276" cy="336" r="30" fill="url(#lampGlow)"/>
+
+      <path d="M0 500 Q90 478 195 496 T390 492 L390 700 L0 700 Z" fill="url(#snowG)"/>
+      <path d="M0 530 Q100 512 200 526 T390 520" stroke="#7d8aa5" stroke-width="2" fill="none" opacity=".35"/>
+
+      <path d="M344 520 Q338 458 352 414 M352 446 Q330 424 318 398 M352 426 Q370 408 378 384 M350 458 Q366 448 378 450" stroke="#1a120d" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <path d="M36 522 Q44 468 32 430 M32 452 Q52 434 62 412" stroke="#1a120d" stroke-width="4" fill="none" stroke-linecap="round"/>
+    </svg>
 
     <button id="doorBtn" type="button" aria-label="推开大门">
       <span class="door-void"></span>
@@ -431,7 +475,6 @@
   <div id="endBanner">2027 · 跨年夜快乐</div>
 </div>
 <script>
-  // ================= Web Audio 音效 =================
   let audioCtx = null;
   let muted = false;
 
@@ -482,28 +525,21 @@
     src.start(start);
   }
 
-  function sfxLaunch() {
-    tone(280 + Math.random() * 90, 0.42, 'sawtooth', 0.05, 900 + Math.random() * 180);
-  }
-
+  function sfxLaunch() { tone(280 + Math.random()*90, 0.42, 'sawtooth', 0.05, 900 + Math.random()*180); }
   function sfxBoom() {
-    noiseBurst(0.46, 0.18, 750 + Math.random() * 450);
-    tone(116 + Math.random() * 26, 0.38, 'sine', 0.16, 40);
-    setTimeout(() => {
-      noiseBurst(0.26, 0.07, 2400 + Math.random() * 1100);
-    }, 145);
+    noiseBurst(0.46, 0.18, 750 + Math.random()*450);
+    tone(116 + Math.random()*26, 0.38, 'sine', 0.16, 40);
+    setTimeout(() => noiseBurst(0.26, 0.07, 2400 + Math.random()*1100), 145);
   }
-
-  function sfxClick(i) {
-    const base = 420 + (i % 8) * 42;
-    tone(base, 0.14, 'triangle', 0.12, base * 1.45);
+  function sfxClick(i) { const base = 420 + (i % 8)*42; tone(base, 0.14, 'triangle', 0.12, base*1.45); }
+  function sfxCaiShenIntro() {
+    const notes = [523, 587, 659, 784, 659, 587, 523];
+    notes.forEach((f, i) => setTimeout(() => {
+      tone(f, 0.2, 'triangle', 0.09, f*1.01);
+      tone(f/2, 0.22, 'sine', 0.06, f/2);
+    }, i * 160));
   }
-
-  function sfxDoorOpen() {
-    tone(140, 0.85, 'sawtooth', 0.08, 62);
-    noiseBurst(0.75, 0.12, 480);
-  }
-
+  function sfxDoorOpen() { tone(140, 0.85, 'sawtooth', 0.08, 62); noiseBurst(0.75, 0.12, 480); }
   function sfxChime() {
     tone(660, 0.5, 'sine', 0.14, 990);
     setTimeout(() => tone(880, 0.6, 'sine', 0.12, 1320), 180);
@@ -518,7 +554,6 @@
     else if (audioCtx) audioCtx.resume();
   });
 
-  // ================= Canvas 夜空 + 烟花（1500 粒子） =================
   const canvas = document.getElementById('fxCanvas');
   const ctx = canvas.getContext('2d');
   let stars = [], sparks = [], rockets = [], fireworkTimer = null;
@@ -544,39 +579,25 @@
   resize();
 
   const PALETTES = [[350,45,190],[160,280,50],[210,330,120],[20,195,300],[55,170,320]];
+  function addSpark(p) { if (sparks.length < MAX_SPARKS) sparks.push(p); }
 
-  function addSpark(p) {
-    if (sparks.length >= MAX_SPARKS) return;
-    sparks.push(p);
-  }
-
-  // 底部升空的火箭
   function launchRocket(targetX, targetY, lightMode) {
-    const startX = innerWidth * (0.2 + Math.random() * 0.6);
+    const startX = innerWidth * (0.2 + Math.random()*0.6);
     const startY = innerHeight + 10;
-    const tx = targetX !== undefined ? targetX : innerWidth * (0.18 + Math.random() * 0.64);
-    const ty = targetY !== undefined ? targetY : innerHeight * (0.16 + Math.random() * 0.34);
-    rockets.push({
-      x: startX, y: startY,
-      sx: startX, sy: startY,
-      tx, ty,
-      t: 0,
-      dur: 0.55 + Math.random() * 0.25,
-      hue: Math.random() * 360,
-      light: !!lightMode
-    });
+    const tx = targetX !== undefined ? targetX : innerWidth * (0.18 + Math.random()*0.64);
+    const ty = targetY !== undefined ? targetY : innerHeight * (0.16 + Math.random()*0.34);
+    rockets.push({ x: startX, y: startY, sx: startX, sy: startY, tx, ty, t: 0, dur: 0.55 + Math.random()*0.25, hue: Math.random()*360, light: !!lightMode });
     sfxLaunch();
   }
 
-  // 爆炸：8 种类型
   function burstAt(x, y, lightMode) {
-    const palette = PALETTES[Math.floor(Math.random() * PALETTES.length)];
+    const palette = PALETTES[Math.floor(Math.random()*PALETTES.length)];
     const kinds = ['chrys','ring','willow','heart','sparkle','peony','galaxy','waterfall'];
-    const kind = kinds[Math.floor(Math.random() * kinds.length)];
+    const kind = kinds[Math.floor(Math.random()*kinds.length)];
     const shrink = lightMode ? 0.65 : 1;
 
     if (kind === 'chrys') {
-      const n = Math.floor((56 + Math.random()*18) * shrink), h = palette[0];
+      const n = Math.floor((56 + Math.random()*18)*shrink), h = palette[0];
       for (let i=0;i<n;i++){ const ang=(Math.PI*2*i)/n+Math.random()*.12, spd=1.5+Math.random()*3.6;
         addSpark({x,y,vx:Math.cos(ang)*spd,vy:Math.sin(ang)*spd,life:1,decay:.011+Math.random()*.008,hue:(h+Math.random()*26-13+360)%360,size:1.4+Math.random()*1.5}); }
     } else if (kind === 'ring') {
@@ -610,34 +631,25 @@
       for (let i=0;i<n;i++){ const ang=Math.random()*Math.PI*2, spd=1+Math.random()*4;
         addSpark({x,y,vx:Math.cos(ang)*spd,vy:Math.sin(ang)*spd,life:1,decay:.014+Math.random()*.014,hue:(h+Math.random()*90)%360,size:1.1+Math.random()*1.9}); }
     }
-    if (!lightMode) sfxBoom();
-    else if (Math.random() < .6) sfxBoom();
+    sfxBoom();
   }
 
   function multiRockets(targetX, targetY, count, lightMode) {
     const n = count || 2;
-    for (let i = 0; i < n; i++) {
-      setTimeout(() => {
-        launchRocket(
-          targetX !== undefined ? targetX + (Math.random()*90 - 45) : undefined,
-          targetY !== undefined ? targetY + (Math.random()*70 - 50) : undefined,
-          lightMode
-        );
-      }, i * 120);
-    }
+    for (let i=0;i<n;i++) setTimeout(() => {
+      launchRocket(targetX !== undefined ? targetX + (Math.random()*90-45) : undefined,
+                   targetY !== undefined ? targetY + (Math.random()*70-50) : undefined, lightMode);
+    }, i * 120);
   }
 
-  function loop(ts) {
+  function loop() {
     ctx.clearRect(0, 0, innerWidth, innerHeight);
-
     for (const s of stars) {
       s.a += s.da;
       if (s.a < .08 || s.a > 1) s.da *= -1;
       ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI*2);
       ctx.fillStyle = `hsla(${s.hue},80%,86%,${s.a*.5})`; ctx.fill();
     }
-
-    // 火箭上升
     for (let i = rockets.length - 1; i >= 0; i--) {
       const r = rockets[i];
       r.t += 1 / (r.dur * 60);
@@ -645,41 +657,25 @@
       const ease = 1 - Math.pow(1 - p, 2.2);
       r.x = r.sx + (r.tx - r.sx) * ease;
       r.y = r.sy + (r.ty - r.sy) * ease;
-
-      ctx.beginPath();
-      ctx.arc(r.x, r.y, 2.2, 0, Math.PI * 2);
+      ctx.beginPath(); ctx.arc(r.x, r.y, 2.2, 0, Math.PI*2);
       ctx.fillStyle = `hsla(${r.hue},100%,80%,.95)`;
       ctx.shadowBlur = 12; ctx.shadowColor = `hsl(${r.hue},100%,70%)`;
       ctx.fill(); ctx.shadowBlur = 0;
-
-      // 小拖尾
-      ctx.beginPath();
-      ctx.moveTo(r.x, r.y);
-      ctx.lineTo(r.x, r.y + 12);
-      ctx.strokeStyle = `hsla(${r.hue},100%,70%,.35)`;
-      ctx.lineWidth = 2;
-      ctx.stroke();
-
-      if (p >= 1) {
-        burstAt(r.tx, r.ty, r.light);
-        rockets.splice(i, 1);
-      }
+      ctx.beginPath(); ctx.moveTo(r.x, r.y); ctx.lineTo(r.x, r.y + 12);
+      ctx.strokeStyle = `hsla(${r.hue},100%,70%,.35)`; ctx.lineWidth = 2; ctx.stroke();
+      if (p >= 1) { burstAt(r.tx, r.ty, r.light); rockets.splice(i, 1); }
     }
-
-    // 爆炸粒子
     for (let i = sparks.length - 1; i >= 0; i--) {
       const p = sparks[i];
       p.x += p.vx; p.y += p.vy;
       p.vy += p.gravity !== undefined ? p.gravity : .026;
       p.vx *= .984; p.vy *= .984; p.life -= p.decay;
       if (p.life <= 0) { sparks.splice(i, 1); continue; }
-
       ctx.beginPath(); ctx.arc(p.x, p.y, p.size * p.life, 0, Math.PI*2);
       ctx.fillStyle = `hsla(${p.hue},100%,66%,${p.life})`;
       ctx.shadowBlur = 8; ctx.shadowColor = `hsla(${p.hue},100%,66%,${p.life})`;
       ctx.fill(); ctx.shadowBlur = 0;
     }
-
     requestAnimationFrame(loop);
   }
   requestAnimationFrame(loop);
@@ -714,11 +710,10 @@
     if (started) return;
     started = true;
     ensureAudio();
+    sfxCaiShenIntro();
     sfxLaunch();
-
     startScreen.classList.add('hidden');
     startScreen.style.display = 'none';
-
     mainScene.classList.add('show');
     btn.classList.add('ready');
     hint.classList.add('show');
@@ -743,16 +738,29 @@
   starBtn.addEventListener('click', startNow);
   starBtn.addEventListener('touchend', e => { e.preventDefault(); startNow(); }, {passive:false});
 
-  // 点屏幕任意位置：从底部射一枚烟花
+  const lyricFragments = ["我恭喜你发财","我恭喜你精彩","最好的请过来","不好的请走开","礼多人不怪"];
+  function spawnLyric() {
+    const el = document.createElement('div');
+    el.className = 'lyricFloat';
+    el.textContent = lyricFragments[Math.floor(Math.random()*lyricFragments.length)];
+    el.style.left = (8 + Math.random()*68) + 'vw';
+    el.style.top = (58 + Math.random()*26) + 'vh';
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 4300);
+  }
+  setInterval(() => {
+    if (started && !stage2.classList.contains('show')) spawnLyric();
+  }, 3600);
+
   document.addEventListener('click', (e) => {
     if (!started) return;
-    if (e.target && (e.target.id === 'muteBtn')) return;
+    if (e.target && e.target.id === 'muteBtn') return;
     if (fireworkIntro.classList.contains('show')) {
       fireworkIntro.classList.remove('show');
       fireworkIntro.style.display = 'none';
     }
-    launchRocket(e.clientX, e.clientY, false);
     ensureAudio();
+    launchRocket(e.clientX, e.clientY, false);
   });
 
   const blessings = [
@@ -796,7 +804,6 @@
     }
   }
 
-  // 黑金按钮：只变位置、字、边框感，不再彩虹糖果色
   const shapeStyles = ['4px','999px','2px','10px 2px 10px 2px','50%'];
   const fonts = ['"KaiTi","STKaiti",serif','"SimSun",serif','"LiSu","STLiti",serif'];
   const btnTexts = ['启岁','祈福','展卷','迎春','点灯','生辉','纳吉','添福'];
@@ -824,6 +831,7 @@
 
   let clickCount = 0, locked = false;
   btn.addEventListener('click', (e) => {
+    e.stopPropagation();
     if (locked) return;
     locked = true;
     setTimeout(() => locked = false, 120);
@@ -831,8 +839,6 @@
     const rect = btn.getBoundingClientRect();
     const cx = rect.left + rect.width/2;
     const cy = rect.top + rect.height/2;
-
-    // 点按钮也来一发从下往上
     launchRocket(cx, cy, false);
     setTimeout(() => launchRocket(cx + (Math.random()*80-40), cy - 30, false), 140);
     sfxClick(clickCount);
@@ -867,6 +873,7 @@
     hint.classList.remove('show');
     if (fireworkTimer) { clearInterval(fireworkTimer); fireworkTimer = null; }
     stage2.classList.add('show');
+    sfxCaiShenIntro();
   }
 
   function spawnGoldDust() {
@@ -885,16 +892,13 @@
   function openDoor() {
     if (doorClicked) return;
     doorClicked = true;
-
     sfxDoorOpen();
     doorBtn.classList.add('open');
     stage2.classList.add('zoom');
-
     setTimeout(() => {
       endBanner.classList.add('show');
       sfxChime();
       spawnGoldDust();
-
       multiRockets(innerWidth * 0.5, innerHeight * 0.42, 3, false);
       setTimeout(() => multiRockets(innerWidth * 0.25, innerHeight * 0.3, 2, false), 320);
       setTimeout(() => multiRockets(innerWidth * 0.75, innerHeight * 0.3, 2, false), 640);
