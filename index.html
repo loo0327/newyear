@@ -12,19 +12,21 @@
     font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
     user-select: none;
   }
+
   body::before {
     content: ""; position: fixed; inset: 0; z-index: 0;
     background:
-      radial-gradient(circle at 18% 15%, rgba(255, 195, 85, 0.26), transparent 42%),
-      radial-gradient(circle at 82% 18%, rgba(255, 65, 95, 0.26), transparent 45%),
-      radial-gradient(circle at 50% 88%, rgba(255, 155, 55, 0.2), transparent 52%),
-      linear-gradient(160deg, #26030a 0%, #560815 38%, #7c0c1e 62%, #2c030b 100%);
+      radial-gradient(circle at 18% 15%, rgba(255, 195, 85, 0.3), transparent 42%),
+      radial-gradient(circle at 82% 18%, rgba(255, 65, 95, 0.3), transparent 45%),
+      radial-gradient(circle at 50% 88%, rgba(255, 155, 55, 0.24), transparent 52%),
+      radial-gradient(circle at 15% 80%, rgba(255, 100, 150, 0.2), transparent 45%),
+      linear-gradient(160deg, #26030a 0%, #5e0918 35%, #8a0e22 62%, #2c030b 100%);
   }
   body::after {
     content: ""; position: fixed; inset: 0; z-index: 0; pointer-events: none;
     background-image:
-      repeating-linear-gradient(45deg, rgba(255, 215, 130, 0.03) 0 2px, transparent 2px 18px),
-      repeating-linear-gradient(-45deg, rgba(255, 215, 130, 0.03) 0 2px, transparent 2px 18px);
+      repeating-linear-gradient(45deg, rgba(255, 215, 130, 0.04) 0 2px, transparent 2px 16px),
+      repeating-linear-gradient(-45deg, rgba(255, 215, 130, 0.04) 0 2px, transparent 2px 16px);
   }
 
   #fxCanvas {
@@ -32,41 +34,51 @@
     z-index: 1; pointer-events: none;
   }
 
-  /* 卡通层降到下面，不挡按钮 */
+  /* ===== 18种可爱卡通层 ===== */
   .cute-layer {
     position: fixed; inset: 0; z-index: 2; pointer-events: none; overflow: hidden;
-    transition: opacity .6s ease;
   }
   .cute-item {
     position: absolute;
     filter: drop-shadow(0 6px 12px rgba(255, 140, 60, 0.35));
-    animation: cuteBob 3.4s ease-in-out infinite;
+    animation: cuteBob 3.6s ease-in-out infinite;
   }
   .cute-item svg { width: 100%; height: 100%; display: block; }
-  .c1 { top: 5%; left: 4%; width: 80px; }
-  .c2 { top: 7%; right: 6%; width: 86px; animation-delay: -0.8s; }
-  .c3 { top: 34%; left: 3%; width: 70px; animation-delay: -1.6s; }
-  .c4 { bottom: 25%; right: 4%; width: 74px; animation-delay: -2.2s; }
-  .c5 { bottom: 6%; left: 8%; width: 74px; animation-delay: -1.1s; }
-  .c6 { bottom: 5%; right: 9%; width: 76px; animation-delay: -2.6s; }
-  .c7 { top: 12%; left: 40%; width: 46px; animation-delay: -0.4s; opacity: .75; }
-  .c8 { top: 17%; right: 24%; width: 44px; animation-delay: -1.9s; opacity: .75; }
-  .c9 { bottom: 15%; left: 26%; width: 50px; animation-delay: -2.9s; opacity: .75; }
-  .c10 { bottom: 17%; right: 28%; width: 44px; animation-delay: -0.9s; opacity: .75; }
   @keyframes cuteBob {
     0%, 100% { transform: translateY(0) rotate(-2deg); }
     50% { transform: translateY(-8px) rotate(2deg); }
   }
 
-  /* ===== 启动页：强行置顶，绝对能看见按钮 ===== */
+  .c1  { top: 4%; left: 3%; width: 68px; }
+  .c2  { top: 6%; right: 5%; width: 74px; animation-delay: -0.8s; }
+  .c3  { top: 31%; left: 2%; width: 60px; animation-delay: -1.6s; }
+  .c4  { bottom: 26%; right: 3%; width: 64px; animation-delay: -2.2s; }
+  .c5  { bottom: 5%; left: 7%; width: 64px; animation-delay: -1.1s; }
+  .c6  { bottom: 4%; right: 8%; width: 66px; animation-delay: -2.6s; }
+  .c7  { top: 12%; left: 42%; width: 38px; opacity: .85; }
+  .c8  { top: 16%; right: 24%; width: 38px; opacity: .85; animation-delay: -1.9s; }
+  .c9  { bottom: 15%; left: 26%; width: 42px; opacity: .85; animation-delay: -2.9s; }
+  .c10 { bottom: 16%; right: 28%; width: 38px; opacity: .85; animation-delay: -.9s; }
+  .c11 { top: 17%; left: 17%; width: 52px; animation-delay: -.5s; }
+  .c12 { top: 10%; right: 13%; width: 50px; animation-delay: -1.4s; }
+  .c13 { top: 49%; left: 8%; width: 46px; animation-delay: -2.1s; }
+  .c14 { top: 46%; right: 7%; width: 48px; animation-delay: -1.2s; }
+  .c15 { bottom: 33%; left: 18%; width: 44px; animation-delay: -.3s; }
+  .c16 { bottom: 35%; right: 17%; width: 44px; animation-delay: -1.7s; }
+  .c17 { top: 26%; left: 40%; width: 36px; opacity: .85; animation-delay: -2.4s; }
+  .c18 { top: 27%; right: 39%; width: 36px; opacity: .85; animation-delay: -.7s; }
+
+  /* ===== 启动页 ===== */
   #startScreen {
     position: fixed; inset: 0; z-index: 200;
     display: flex; flex-direction: column;
     align-items: center; justify-content: center;
-    gap: 18px; padding: 20px;
-    transition: opacity .55s ease, visibility .55s;
+    gap: 16px; padding: 20px;
+    pointer-events: none;
+    transition: opacity .5s ease, visibility .5s;
   }
-  #startScreen.gone { opacity: 0; visibility: hidden; pointer-events: none; }
+  #startScreen.gone { opacity: 0; visibility: hidden; }
+  #startScreen > * { pointer-events: auto; }
 
   .chibi-wrap {
     width: 110px; height: 110px; margin-bottom: -10px;
@@ -85,42 +97,32 @@
     text-shadow: 0 0 10px rgba(255,210,100,.9), 0 0 26px rgba(255,90,60,.65), 0 3px 0 #6b0016;
   }
 
-  /* 大星星按钮，带明确文字和圆环 */
   #starBtn {
-    position: relative;
-    width: 170px; height: 170px;
-    border: none; background: transparent; cursor: pointer;
-    display: flex; flex-direction: column; align-items: center; justify-content: center;
-    animation: starFloat 2.2s ease-in-out infinite;
-    filter: drop-shadow(0 0 20px rgba(255,205,70,.95)) drop-shadow(0 0 50px rgba(255,120,40,.7));
-    padding: 0;
+    display: flex; align-items: center; justify-content: center;
+    gap: 10px; min-width: 225px; padding: 16px 30px;
+    border: 3px solid #ffe9a6; border-radius: 999px;
+    background: linear-gradient(180deg, #ffdf6b 0%, #ffb000 55%, #e60039 100%);
+    color: #46000f; font-size: 20px; font-weight: 900;
+    font-family: "KaiTi", "STKaiti", serif; letter-spacing: 2px;
+    cursor: pointer; z-index: 210;
+    box-shadow:
+      0 0 24px rgba(255, 210, 80, .95),
+      0 0 60px rgba(255, 90, 60, .65),
+      0 8px 0 #8f0024,
+      inset 0 2px 8px rgba(255,255,255,.65);
+    animation: pulseBtn 1.3s ease-in-out infinite alternate;
   }
-  @keyframes starFloat {
-    0%, 100% { transform: translateY(0) scale(1); }
-    50% { transform: translateY(-7px) scale(1.05); }
+  #starBtn:active {
+    transform: translateY(4px) scale(0.96);
+    box-shadow: 0 0 20px #fff, 0 0 50px #ffaa00, 0 2px 0 #8f0024;
   }
-  #starBtn:active { transform: scale(0.93) !important; }
-  #starBtn svg {
-    width: 128px; height: 128px; display: block; overflow: visible;
+  @keyframes pulseBtn {
+    from { transform: scale(1); filter: brightness(1); }
+    to { transform: scale(1.06); filter: brightness(1.15); }
   }
-  .star-ring {
-    position: absolute; inset: 8px; border-radius: 50%;
-    border: 2px dashed rgba(255, 220, 130, .75);
-    animation: ringSpin 9s linear infinite; pointer-events: none;
+  #starBtn .star-ico {
+    font-size: 26px; line-height: 1; filter: drop-shadow(0 0 8px #fff);
   }
-  @keyframes ringSpin { to { transform: rotate(360deg); } }
-
-  .tap-hint {
-    margin-top: -6px;
-    font-size: 14px; font-weight: bold;
-    color: #fff4c2;
-    background: rgba(160, 10, 35, 0.75);
-    border: 1px solid rgba(255, 215, 120, 0.65);
-    padding: 6px 18px; border-radius: 999px;
-    letter-spacing: 2px;
-    animation: hintBlink 1.4s ease-in-out infinite alternate;
-  }
-  @keyframes hintBlink { from { opacity: .65; } to { opacity: 1; } }
 
   /* 烟花大字 */
   #fireworkIntro {
@@ -325,8 +327,9 @@
 <div id="bigFu">福</div>
 <div id="lanternBox"></div>
 
-<!-- 卡通层 -->
-<div class="cute-layer" id="cuteLayer">
+<!-- 18 种不同卡通元素 -->
+<div class="cute-layer">
+  <!-- 1 胖锦鲤 -->
   <div class="cute-item c1">
     <svg viewBox="0 0 100 70">
       <ellipse cx="45" cy="36" rx="30" ry="20" fill="#ff8a5c"/>
@@ -337,6 +340,8 @@
       <path d="M36 44 Q46 52 58 44" stroke="#d94f2c" stroke-width="3" fill="none" stroke-linecap="round"/>
     </svg>
   </div>
+
+  <!-- 2 小财神 -->
   <div class="cute-item c2">
     <svg viewBox="0 0 90 100">
       <ellipse cx="45" cy="42" rx="24" ry="22" fill="#ffe0bd"/>
@@ -353,6 +358,8 @@
       <rect x="39" y="72" width="12" height="14" rx="3" fill="#ffd966"/>
     </svg>
   </div>
+
+  <!-- 3 趴趴猫 -->
   <div class="cute-item c3">
     <svg viewBox="0 0 90 80">
       <ellipse cx="45" cy="50" rx="28" ry="20" fill="#fff2df"/>
@@ -368,6 +375,8 @@
       <circle cx="66" cy="50" r="4" fill="#ffb3c1" opacity=".65"/>
     </svg>
   </div>
+
+  <!-- 4 小玉兔 -->
   <div class="cute-item c4">
     <svg viewBox="0 0 80 100">
       <ellipse cx="30" cy="22" rx="8" ry="20" fill="#fff4f4" transform="rotate(-8 30 22)"/>
@@ -384,6 +393,8 @@
       <path d="M37 63 Q40 67 43 63" stroke="#b8566a" stroke-width="2" fill="none" stroke-linecap="round"/>
     </svg>
   </div>
+
+  <!-- 5 金元宝 -->
   <div class="cute-item c5">
     <svg viewBox="0 0 90 60">
       <path d="M12 42 Q45 8 78 42 Q45 62 12 42 Z" fill="#ffd24a" stroke="#ffae00" stroke-width="3"/>
@@ -391,6 +402,8 @@
       <path d="M30 28 Q45 16 60 28" stroke="#ffae00" stroke-width="3" fill="none" stroke-linecap="round"/>
     </svg>
   </div>
+
+  <!-- 6 小老虎 -->
   <div class="cute-item c6">
     <svg viewBox="0 0 100 90">
       <circle cx="28" cy="24" r="11" fill="#ff9e3d"/>
@@ -410,77 +423,69 @@
       <circle cx="71" cy="52" r="4.5" fill="#ff8a8a" opacity=".6"/>
     </svg>
   </div>
+
+  <!-- 7 小星星 -->
   <div class="cute-item c7">
     <svg viewBox="0 0 60 60"><polygon points="30,4 37,22 56,22 41,34 47,53 30,41 13,53 19,34 4,22 23,22" fill="#ffe066"/></svg>
   </div>
+
+  <!-- 8 小灯笼 -->
   <div class="cute-item c8">
     <svg viewBox="0 0 60 70"><rect x="24" y="4" width="12" height="8" rx="2" fill="#ffcc33"/><ellipse cx="30" cy="34" rx="20" ry="23" fill="#ff4d4d"/><rect x="22" y="56" width="16" height="6" rx="2" fill="#ffcc33"/></svg>
   </div>
+
+  <!-- 9 祥云 -->
   <div class="cute-item c9">
     <svg viewBox="0 0 90 50"><ellipse cx="45" cy="28" rx="36" ry="17" fill="#fff2d6" opacity=".85"/><circle cx="30" cy="22" r="12" fill="#fff2d6" opacity=".85"/><circle cx="55" cy="20" r="14" fill="#fff2d6" opacity=".85"/></svg>
   </div>
+
+  <!-- 10 小福袋 -->
   <div class="cute-item c10">
-    <svg viewBox="0 0 60 60"><polygon points="30,4 37,22 56,22 41,34 47,53 30,41 13,53 19,34 4,22 23,22" fill="#ffb84d"/></svg>
-  </div>
-</div>
-
-<!-- 第一幕：置顶启动页 -->
-<div id="startScreen">
-  <div class="chibi-wrap">
-    <svg viewBox="0 0 120 120">
-      <circle cx="60" cy="54" r="34" fill="#ffe2c2"/>
-      <path d="M28 44 Q60 8 92 44 L84 28 Q60 6 36 28 Z" fill="#d4002a"/>
-      <circle cx="60" cy="18" r="9" fill="#ffcc33"/>
-      <circle cx="46" cy="54" r="5.5" fill="#2b1414"/>
-      <circle cx="74" cy="54" r="5.5" fill="#2b1414"/>
-      <circle cx="44.5" cy="52.5" r="1.8" fill="#fff"/>
-      <circle cx="72.5" cy="52.5" r="1.8" fill="#fff"/>
-      <circle cx="39" cy="64" r="6" fill="#ff9aa2" opacity=".7"/>
-      <circle cx="81" cy="64" r="6" fill="#ff9aa2" opacity=".7"/>
-      <path d="M52 67 Q60 75 68 67" stroke="#a83232" stroke-width="3" fill="none" stroke-linecap="round"/>
-      <rect x="34" y="86" width="52" height="28" rx="12" fill="#d4002a"/>
-      <rect x="54" y="92" width="12" height="16" rx="3" fill="#ffd966"/>
+    <svg viewBox="0 0 70 80">
+      <path d="M18 30 Q35 4 52 30 Z" fill="#d4002a"/>
+      <rect x="28" y="22" width="14" height="8" rx="3" fill="#ffcc33"/>
+      <ellipse cx="35" cy="50" rx="22" ry="20" fill="#ff3355"/>
+      <text x="35" y="57" font-size="18" text-anchor="middle" fill="#ffe680" font-weight="bold">福</text>
     </svg>
   </div>
-  <div class="start-title">2027 · 新岁嘉平</div>
-  <button id="starBtn" aria-label="点击星星开始">
-    <span class="star-ring"></span>
-    <svg viewBox="0 0 120 120">
-      <defs>
-        <radialGradient id="starGrad" cx="50%" cy="42%" r="60%">
-          <stop offset="0%" stop-color="#fffbe0"/>
-          <stop offset="45%" stop-color="#ffd84d"/>
-          <stop offset="100%" stop-color="#ff9900"/>
-        </radialGradient>
-      </defs>
-      <polygon points="60,10 73,44 109,44 80,66 91,102 60,80 29,102 40,66 11,44 47,44"
-        fill="url(#starGrad)" stroke="#fff4b8" stroke-width="3" stroke-linejoin="round"/>
-      <circle cx="51" cy="56" r="3.6" fill="#2b1414"/>
-      <circle cx="69" cy="56" r="3.6" fill="#2b1414"/>
-      <path d="M54 66 Q60 72 66 66" stroke="#a85a00" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+
+  <!-- 11 糖葫芦 -->
+  <div class="cute-item c11">
+    <svg viewBox="0 0 50 90">
+      <rect x="23" y="38" width="4" height="48" rx="2" fill="#d9a066"/>
+      <circle cx="25" cy="16" r="10" fill="#ff3b3b"/>
+      <circle cx="25" cy="34" r="10" fill="#ff3b3b"/>
+      <circle cx="25" cy="52" r="10" fill="#ff3b3b"/>
+      <circle cx="22" cy="13" r="2.5" fill="#fff" opacity=".7"/>
+      <circle cx="22" cy="31" r="2.5" fill="#fff" opacity=".7"/>
     </svg>
-  </button>
-  <div class="tap-hint">点星星启岁</div>
-</div>
-
-<!-- 烟花大字 -->
-<div id="fireworkIntro">
-  <div class="intro-title" id="introTitle"></div>
-</div>
-
-<div class="couplet left" id="cpLeft">少年应有鸿鹄志</div>
-<div class="couplet right" id="cpRight">当骑骏马踏平川</div>
-
-<div class="stage">
-  <h1 id="title">🎆 2027 · 新 岁 嘉 平 🎆</h1>
-  <div class="card" id="card">
-    <div id="blessing">且待新岁，寄语少年。</div>
   </div>
-</div>
 
-<button id="btn">点此启岁</button>
-<div class="hint" id="hint">按钮随心游走，字句逐层生辉</div>
+  <!-- 12 小鞭炮 -->
+  <div class="cute-item c12">
+    <svg viewBox="0 0 50 80">
+      <rect x="18" y="8" width="14" height="26" rx="5" fill="#ff2a2a"/>
+      <rect x="18" y="38" width="14" height="26" rx="5" fill="#ff2a2a"/>
+      <rect x="15" y="12" width="20" height="5" rx="2" fill="#ffcc33"/>
+      <rect x="15" y="42" width="20" height="5" rx="2" fill="#ffcc33"/>
+      <path d="M25 8 Q28 0 34 4" stroke="#ffcc33" stroke-width="2.5" fill="none"/>
+    </svg>
+  </div>
 
-<script>
-  const canvas = document.getElementById('fxCanvas');
-  const ct
+  <!-- 13 小舞狮头 -->
+  <div class="cute-item c13">
+    <svg viewBox="0 0 90 80">
+      <circle cx="45" cy="42" r="30" fill="#ffcf3f"/>
+      <circle cx="32" cy="34" r="10" fill="#fff"/>
+      <circle cx="58" cy="34" r="10" fill="#fff"/>
+      <circle cx="33" cy="35" r="4.5" fill="#2b1414"/>
+      <circle cx="57" cy="35" r="4.5" fill="#2b1414"/>
+      <path d="M28 54 Q45 68 62 54" stroke="#d4002a" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <circle cx="45" cy="8" r="8" fill="#ff4d4d"/>
+    </svg>
+  </div>
+
+  <!-- 14 铜钱串 -->
+  <div class="cute-item c14">
+    <svg viewBox="0 0 50 80">
+      <circle cx="25" cy="20" r="14" fill="#ffc
