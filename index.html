@@ -24,6 +24,22 @@
     position: fixed; inset: 0; width: 100%; height: 100%;
     z-index: 60; pointer-events: none;
   }
+
+  /* 常驻左上角 */
+  #cornerCredit {
+    position: fixed;
+    top: 18px;
+    left: 18px;
+    z-index: 90;
+    font-family: "FZKai-Z03","方正小楷简体","STKaiti","KaiTi","FangSong",serif;
+    font-size: 12px;
+    line-height: 1.65;
+    letter-spacing: 1.5px;
+    color: rgba(248,230,187,.8);
+    text-shadow: 0 0 8px rgba(240,190,100,.45);
+    pointer-events: none;
+  }
+
   #startScreen {
     position: fixed; inset: 0; z-index: 300;
     display: flex; flex-direction: column;
@@ -50,21 +66,21 @@
     position: relative; z-index: 4; width: 86px; height: 86px;
     border: 2px solid #b8322a; color: #d84a3a;
     display: flex; align-items: center; justify-content: center;
-    font-family: "KaiTi","STKaiti","FangSong",serif; font-size: 40px; font-weight: 900;
+    font-family: "FZKai-Z03","方正小楷简体","STKaiti","KaiTi","FangSong",serif; font-size: 40px; font-weight: 900;
     background: rgba(120,16,20,.16);
     box-shadow: 0 0 24px rgba(200,50,40,.28), inset 0 0 18px rgba(200,50,40,.2);
     transform: rotate(-4deg);
   }
   .start-title {
     position: relative; z-index: 4;
-    font-family: "KaiTi","STKaiti","FangSong",serif;
+    font-family: "FZKai-Z03","方正小楷简体","STKaiti","KaiTi","FangSong",serif;
     font-size: clamp(1.6rem, 6.4vw, 2.7rem);
     font-weight: 900; color: #f7e3b3; letter-spacing: 6px; text-align: center;
     text-shadow: 0 0 14px rgba(230,180,90,.55), 0 2px 0 #4a0d0d;
   }
   .start-sub {
     position: relative; z-index: 4;
-    font-family: "KaiTi","STKaiti","FangSong",serif;
+    font-family: "FZKai-Z03","方正小楷简体","STKaiti","KaiTi","FangSong",serif;
     font-size: 13px; color: rgba(230,200,150,.58); letter-spacing: 3px; margin-top: -12px;
   }
   .defrost-tag {
@@ -79,32 +95,23 @@
     border: 1px solid #d4af62; border-radius: 4px;
     background: linear-gradient(180deg, #2a0a0c 0%, #4a1013 55%, #240708 100%);
     color: #f4dca6; font-size: 19px; font-weight: 900;
-    font-family: "KaiTi","STKaiti","FangSong",serif; letter-spacing: 4px;
+    font-family: "FZKai-Z03","方正小楷简体","STKaiti","KaiTi","FangSong",serif; letter-spacing: 4px;
     cursor: pointer; pointer-events: auto;
     box-shadow: 0 0 22px rgba(210,150,60,.3), inset 0 0 18px rgba(210,150,60,.14);
   }
   #starBtn::after { content: ""; position: absolute; inset: 4px; border: 1px solid rgba(212,175,98,.35); pointer-events: none; }
   #starBtn:active { transform: translateY(2px) scale(.98); }
 
-  /* 开场：左上角小字 + 中间大字 */
+  /* 开场中间大字 */
   #fireworkIntro {
     position: fixed; inset: 0; z-index: 85;
     display: none; align-items: center; justify-content: center;
     pointer-events: none;
   }
   #fireworkIntro.show { display: flex; }
-  .intro-corner {
-    position: absolute; top: 18px; left: 20px; z-index: 2;
-    font-family: "KaiTi","STKaiti","FangSong",serif;
-    font-size: 13px; line-height: 1.7; letter-spacing: 2px;
-    color: rgba(248,230,187,.8);
-    text-shadow: 0 0 8px rgba(240,190,100,.5);
-    opacity: 0; animation: cornerFade .6s ease forwards;
-  }
-  @keyframes cornerFade { to { opacity: 1; } }
   .intro-center {
     text-align: center;
-    font-family: "KaiTi","STKaiti","FangSong",serif;
+    font-family: "FZKai-Z03","方正小楷简体","STKaiti","KaiTi","FangSong",serif;
     font-size: clamp(1.5rem, 6vw, 2.8rem);
     font-weight: 900; color: #f8e6bb;
     text-shadow: 0 0 12px rgba(240,190,100,.7), 0 0 32px rgba(190,50,30,.55);
@@ -127,7 +134,7 @@
     margin: 0 0 22px; font-size: clamp(1.4rem, 6vw, 2.5rem);
     font-weight: 900; color: #f6e6c2;
     text-shadow: 0 0 10px rgba(255,220,150,.55), 0 0 28px rgba(160,60,30,.5);
-    text-align: center; font-family: "KaiTi","STKaiti","FangSong",serif; letter-spacing: 4px;
+    text-align: center; font-family: "FZKai-Z03","方正小楷简体","STKaiti","KaiTi","FangSong",serif; letter-spacing: 4px;
   }
   .card {
     width: min(88vw, 440px); min-height: 156px; padding: 24px 20px;
@@ -145,19 +152,19 @@
     display: inline-block; font-size: clamp(1.05rem,4.4vw,1.5rem);
     font-weight: 900; color: #f7ead0; text-shadow: 0 0 8px rgba(255,210,120,.35);
     opacity: 0; transform: translateY(10px);
-    animation: charIn .4s ease forwards; font-family: "KaiTi","STKaiti","FangSong",serif;
+    animation: charIn .4s ease forwards; font-family: "FZKai-Z03","方正小楷简体","STKaiti","KaiTi","FangSong",serif;
   }
   @keyframes charIn { to { opacity: 1; transform: translateY(0); } }
   .slide-text {
     display: inline-block; font-size: clamp(1rem,4.2vw,1.45rem);
     font-weight: 900; color: #f7ead0; text-shadow: 0 0 10px rgba(255,190,90,.4);
-    font-family: "KaiTi","STKaiti","FangSong",serif; opacity: 0; animation: slideIn .55s ease forwards;
+    font-family: "FZKai-Z03","方正小楷简体","STKaiti","KaiTi","FangSong",serif; opacity: 0; animation: slideIn .55s ease forwards;
   }
   @keyframes slideIn { from { opacity: 0; transform: translateX(-24px); } to { opacity: 1; transform: translateX(0); } }
   .flip-text {
     display: inline-block; font-size: clamp(1rem,4.2vw,1.45rem);
     font-weight: 900; color: #f7ead0; text-shadow: 0 0 10px rgba(255,190,90,.4);
-    font-family: "KaiTi","STKaiti","FangSong",serif; transform: perspective(500px) rotateX(88deg);
+    font-family: "FZKai-Z03","方正小楷简体","STKaiti","KaiTi","FangSong",serif; transform: perspective(500px) rotateX(88deg);
     opacity: 0; animation: flipIn .6s ease forwards;
   }
   @keyframes flipIn { to { transform: perspective(500px) rotateX(0); opacity: 1; } }
@@ -166,7 +173,7 @@
     font-weight: 900; cursor: pointer; color: #f4dca6;
     border: 1px solid #d4af62;
     background: linear-gradient(180deg, rgba(42,10,12,.94), rgba(30,6,8,.94));
-    font-family: "KaiTi","STKaiti","FangSong",serif; letter-spacing: 2px;
+    font-family: "FZKai-Z03","方正小楷简体","STKaiti","KaiTi","FangSong",serif; letter-spacing: 2px;
     box-shadow: 0 0 18px rgba(210,150,60,.32), inset 0 0 14px rgba(210,150,60,.12);
     opacity: 0; pointer-events: none; transition: opacity .35s ease;
   }
@@ -177,12 +184,12 @@
   .hint {
     position: fixed; bottom: 10px; left: 0; right: 0; text-align: center; z-index: 15;
     font-size: 12px; color: rgba(220,200,170,.42); letter-spacing: 2px; pointer-events: none;
-    font-family: "KaiTi","STKaiti","FangSong",serif; opacity: 0; transition: opacity .7s ease;
+    font-family: "FZKai-Z03","方正小楷简体","STKaiti","KaiTi","FangSong",serif; opacity: 0; transition: opacity .7s ease;
   }
   .hint.show { opacity: 1; }
   .lyricFloat {
     position: fixed; z-index: 16; pointer-events: none;
-    font-family: "KaiTi","STKaiti","FangSong",serif; font-size: 14px;
+    font-family: "FZKai-Z03","方正小楷简体","STKaiti","KaiTi","FangSong",serif; font-size: 14px;
     color: rgba(255,220,140,.48); text-shadow: 0 0 10px rgba(255,180,60,.5);
     white-space: nowrap; animation: lyricRise 4.2s ease-out forwards;
   }
@@ -285,43 +292,51 @@
     mix-blend-mode: overlay;
   }
 
-  .gold-text {
-    font-family: "KaiTi","STKaiti","FangSong",serif;
+  .scroll-title {
+    font-family: "FZKai-Z03","方正小楷简体","STKaiti","KaiTi","FangSong",serif;
+    font-size: clamp(1.3rem, 5vw, 1.85rem);
+    letter-spacing: 4px;
+    margin-bottom: 8px;
     font-weight: 900;
-    color: #d9a53a;
-    background: linear-gradient(180deg, #fff3c4 0%, #e6b84e 35%, #b47a1e 70%, #f5dc96 100%);
+    color: #8a4a12;
+    background: linear-gradient(180deg, #fff0b8 0%, #d99a2e 45%, #8a4a12 100%);
     -webkit-background-clip: text;
     background-clip: text;
     -webkit-text-fill-color: transparent;
-    text-shadow: 0 0 10px rgba(210,150,50,.18);
-    position: relative;
-  }
-  .scroll-title {
-    font-size: clamp(1.25rem, 4.9vw, 1.8rem);
-    letter-spacing: 4px;
-    margin-bottom: 8px;
+    text-shadow: 0 1px 0 rgba(255,245,200,.35);
   }
   .scroll-sub {
+    font-family: "FZKai-Z03","方正小楷简体","STKaiti","KaiTi","FangSong",serif;
     font-size: clamp(.82rem, 3.3vw, 1rem);
     letter-spacing: 3px;
     margin-bottom: 14px;
+    font-weight: 900;
+    color: #9a5a1a;
+    background: linear-gradient(180deg, #ffe8aa 0%, #b8741c 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
   }
   .scroll-verse {
-    font-size: clamp(.82rem, 3.2vw, .98rem);
+    font-family: "FZKai-Z03","方正小楷简体","STKaiti","KaiTi","FangSong",serif;
+    font-size: clamp(.86rem, 3.4vw, 1rem);
     line-height: 1.95;
-    letter-spacing: 2px;
+    letter-spacing: 1.5px;
     text-align: center;
+    color: #7a3d10;
+    font-weight: 900;
+    text-shadow: 0 1px 0 rgba(255,248,220,.75);
     opacity: 0;
     transition: opacity .9s ease .65s;
   }
   #scrollBox.opened .scroll-verse { opacity: 1; }
-  .scroll-verse p { margin: 0 0 6px; }
+  .scroll-verse p { margin: 0 0 8px; }
   .scroll-seal {
     display: inline-block; margin-top: 14px;
     padding: 4px 12px;
     border: 1.5px solid rgba(160,35,20,.7);
     color: #9c1a12;
-    font-family: "KaiTi","STKaiti","FangSong",serif;
+    font-family: "FZKai-Z03","方正小楷简体","STKaiti","KaiTi","FangSong",serif;
     font-size: 12px; letter-spacing: 2px;
     transform: rotate(-3deg);
     opacity: 0; transition: opacity .6s ease .9s;
@@ -333,6 +348,12 @@
 
 <button id="muteBtn" type="button" aria-label="静音切换">🔊</button>
 <canvas id="fxCanvas"></canvas>
+
+<!-- 常驻左上角 -->
+<div id="cornerCredit">
+  <div>制作人：李</div>
+  <div>12小时可见</div>
+</div>
 
 <div id="startScreen">
   <div class="corner-ornament tl"></div>
@@ -347,7 +368,7 @@
 </div>
 
 <div id="fireworkIntro">
-  <div class="intro-title" id="introTitle"></div>
+  <div class="intro-center" id="introTitle"></div>
 </div>
 
 <div id="mainScene">
@@ -368,9 +389,9 @@
   <div id="scrollBox">
     <div class="scroll-rod"></div>
     <div class="scroll-paper">
-      <div class="gold-text scroll-title">跨年夜快乐</div>
-      <div class="gold-text scroll-sub">2027 · 新岁嘉平 · 岁岁安澜</div>
-      <div class="gold-text scroll-verse">
+      <div class="scroll-title">跨年夜快乐</div>
+      <div class="scroll-sub">2027 · 新岁嘉平 · 岁岁安澜</div>
+      <div class="scroll-verse">
         <p>愿新岁胜旧岁，所求皆如愿，所行化坦途。</p>
         <p>愿少年眼底有光，心中有山海，脚下有远方。</p>
         <p>愿岁寒松柏不改翠，风霜雪雨皆作序。</p>
@@ -644,7 +665,7 @@
   }
   requestAnimationFrame(loop);
 
-  // ================= 第二幕梅花（已增亮） =================
+  // 梅花
   const plumCanvas = document.getElementById('plumCanvas');
   const pctx = plumCanvas.getContext('2d');
   let plums = [];
@@ -723,14 +744,7 @@
   const guideRing = document.getElementById('guideRing');
   const starBtn = document.getElementById('starBtn');
 
-  // 开场：左上角两行小字 + 中间跨年夜快乐
-  const cornerBox = document.createElement('div');
-  cornerBox.className = 'intro-corner';
-  cornerBox.innerHTML = '<div>制作人：李</div><div>12小时可见</div>';
-  fireworkIntro.appendChild(cornerBox);
-
-  const centerTitle = document.createElement('div');
-  centerTitle.className = 'intro-center';
+  // 开场中间大字
   const mainLine = "跨年夜快乐";
   let charIdx = 0;
   [...mainLine].forEach(ch => {
@@ -738,9 +752,8 @@
     span.textContent = ch;
     span.style.animationDelay = (50 + charIdx * 28) + 'ms';
     charIdx++;
-    centerTitle.appendChild(span);
+    introTitle.appendChild(span);
   });
-  introTitle.appendChild(centerTitle);
 
   let started = false;
 
@@ -843,7 +856,7 @@
   }
 
   const shapeStyles = ['4px','999px','2px','10px 2px 10px 2px','50%'];
-  const fonts = ['"KaiTi","STKaiti","FangSong",serif','"FangSong",serif','"LiSu","STLiti",serif'];
+  const fonts = ['"FZKai-Z03","方正小楷简体","STKaiti","KaiTi","FangSong",serif','"FangSong",serif','"LiSu","STLiti",serif'];
   const btnTexts = ['启岁','祈福','展卷','迎春','点灯','生辉','纳吉','添福'];
 
   function randomBtn() {
