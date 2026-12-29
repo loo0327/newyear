@@ -420,7 +420,7 @@
     if (audioCtx.state === 'suspended') audioCtx.resume();
     return audioCtx;
   }
-  let bgmTimer = null, bgmGain = null, bgmVolume = 0.3, bgmStep = 0;
+  let bgmTimer = null, bgmGain = null, bgmVolume = 0.45, bgmStep = 0;
   function startBGM() {
     const ac = ensureAudio();
     if (!ac || bgmTimer !== null) return;
@@ -446,8 +446,8 @@
     }
     function playBeat() {
       const time = ac.currentTime;
-      playNote(melody[bgmStep % melody.length], 0.22, 0.12, 'triangle', time);
-      playNote(bass[bgmStep % bass.length], 0.24, 0.08, 'sine', time);
+      playNote(melody[bgmStep % melody.length], 0.22, 0.2, 'triangle', time);
+      playNote(bass[bgmStep % bass.length], 0.24, 0.1, 'sine', time);
       bgmStep++;
     }
     playBeat();
@@ -966,7 +966,7 @@
   let scrollOpened = false;
 
   function enterVillage() {
-    setBGMVolume(0.23);
+    setBGMVolume(0.36);
     mainScene.classList.remove('show');
     mainScene.style.display = 'none';
     btn.classList.remove('ready');
