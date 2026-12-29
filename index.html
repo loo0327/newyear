@@ -24,22 +24,14 @@
     position: fixed; inset: 0; width: 100%; height: 100%;
     z-index: 60; pointer-events: none;
   }
-
-  /* 常驻左上角 */
   #cornerCredit {
-    position: fixed;
-    top: 18px;
-    left: 18px;
-    z-index: 90;
+    position: fixed; top: 18px; left: 18px; z-index: 90;
     font-family: "FZKai-Z03","方正小楷简体","STKaiti","KaiTi","FangSong",serif;
-    font-size: 12px;
-    line-height: 1.65;
-    letter-spacing: 1.5px;
+    font-size: 12px; line-height: 1.65; letter-spacing: 1.5px;
     color: rgba(248,230,187,.8);
     text-shadow: 0 0 8px rgba(240,190,100,.45);
     pointer-events: none;
   }
-
   #startScreen {
     position: fixed; inset: 0; z-index: 300;
     display: flex; flex-direction: column;
@@ -66,7 +58,8 @@
     position: relative; z-index: 4; width: 86px; height: 86px;
     border: 2px solid #b8322a; color: #d84a3a;
     display: flex; align-items: center; justify-content: center;
-    font-family: "FZKai-Z03","方正小楷简体","STKaiti","KaiTi","FangSong",serif; font-size: 40px; font-weight: 900;
+    font-family: "FZKai-Z03","方正小楷简体","STKaiti","KaiTi","FangSong",serif;
+    font-size: 40px; font-weight: 900;
     background: rgba(120,16,20,.16);
     box-shadow: 0 0 24px rgba(200,50,40,.28), inset 0 0 18px rgba(200,50,40,.2);
     transform: rotate(-4deg);
@@ -102,7 +95,6 @@
   #starBtn::after { content: ""; position: absolute; inset: 4px; border: 1px solid rgba(212,175,98,.35); pointer-events: none; }
   #starBtn:active { transform: translateY(2px) scale(.98); }
 
-  /* 开场中间大字 */
   #fireworkIntro {
     position: fixed; inset: 0; z-index: 85;
     display: none; align-items: center; justify-content: center;
@@ -123,7 +115,6 @@
   }
   @keyframes introChar { to { opacity: 1; transform: translateY(0); } }
 
-  /* 主场景 */
   #mainScene {
     position: fixed; inset: 0; z-index: 10; display: none;
     background: radial-gradient(ellipse at 50% 88%, #0c1526 0%, #060a14 48%, #020308 100%);
@@ -242,11 +233,8 @@
     display: flex; flex-direction: column; align-items: center;
     pointer-events: none;
   }
-  #scrollBox.show {
-    opacity: 1; transform: translate(-50%,-50%) scale(1);
-    pointer-events: auto;
-  }
-  #scrollBox.opened { cursor: default; pointer-events: none; }
+  #scrollBox.show { opacity: 1; transform: translate(-50%,-50%) scale(1); pointer-events: auto; }
+  #scrollBox.opened { cursor: default; pointer-events: auto; }
 
   .scroll-rod {
     width: 100%; height: 12px; border-radius: 999px;
@@ -277,69 +265,62 @@
     position: relative;
     padding: 18px 16px 22px;
     text-align: center;
+    display: flex;
+    flex-direction: column;
   }
-  #scrollBox.opened .scroll-paper { max-height: 460px; }
-  .scroll-paper::before {
-    content: ""; position: absolute; inset: 8px;
-    border: 1px solid rgba(150,90,25,.38);
-    pointer-events: none;
-  }
+  #scrollBox.opened .scroll-paper { max-height: 72vh; }
+  .scroll-paper::before { content: ""; position: absolute; inset: 8px; border: 1px solid rgba(150,90,25,.38); pointer-events: none; }
   .scroll-paper::after {
     content: ""; position: absolute; inset: 0; pointer-events: none;
     background-image: radial-gradient(rgba(255,240,200,.35) 1px, transparent 1px);
-    background-size: 3px 3px;
-    opacity: .35;
-    mix-blend-mode: overlay;
+    background-size: 3px 3px; opacity: .35; mix-blend-mode: overlay;
   }
 
   .scroll-title {
     font-family: "FZKai-Z03","方正小楷简体","STKaiti","KaiTi","FangSong",serif;
-    font-size: clamp(1.3rem, 5vw, 1.85rem);
-    letter-spacing: 4px;
-    margin-bottom: 8px;
-    font-weight: 900;
+    font-size: clamp(1.3rem, 5vw, 1.85rem); letter-spacing: 4px; margin-bottom: 8px; font-weight: 900;
     color: #8a4a12;
     background: linear-gradient(180deg, #fff0b8 0%, #d99a2e 45%, #8a4a12 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
+    -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
     text-shadow: 0 1px 0 rgba(255,245,200,.35);
+    flex-shrink: 0;
   }
   .scroll-sub {
     font-family: "FZKai-Z03","方正小楷简体","STKaiti","KaiTi","FangSong",serif;
-    font-size: clamp(.82rem, 3.3vw, 1rem);
-    letter-spacing: 3px;
-    margin-bottom: 14px;
-    font-weight: 900;
+    font-size: clamp(.82rem, 3.3vw, 1rem); letter-spacing: 3px; margin-bottom: 14px; font-weight: 900;
     color: #9a5a1a;
     background: linear-gradient(180deg, #ffe8aa 0%, #b8741c 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
+    -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+    flex-shrink: 0;
   }
   .scroll-verse {
     font-family: "FZKai-Z03","方正小楷简体","STKaiti","KaiTi","FangSong",serif;
-    font-size: clamp(.86rem, 3.4vw, 1rem);
-    line-height: 1.95;
-    letter-spacing: 1.5px;
-    text-align: center;
-    color: #7a3d10;
-    font-weight: 900;
+    font-size: clamp(.86rem, 3.4vw, 1rem); line-height: 1.95; letter-spacing: 1.5px; text-align: center;
+    color: #7a3d10; font-weight: 900;
     text-shadow: 0 1px 0 rgba(255,248,220,.75);
-    opacity: 0;
-    transition: opacity .9s ease .65s;
+    opacity: 0; transition: opacity .9s ease .65s;
+    max-height: 42vh;
+    min-height: 0;
+    flex: 1 1 auto;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding-right: 6px;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(150,90,25,.55) transparent;
   }
+  .scroll-verse::-webkit-scrollbar { width: 6px; }
+  .scroll-verse::-webkit-scrollbar-thumb { background: rgba(150,90,25,.55); border-radius: 999px; }
+  .scroll-verse::-webkit-scrollbar-track { background: transparent; }
   #scrollBox.opened .scroll-verse { opacity: 1; }
   .scroll-verse p { margin: 0 0 8px; }
   .scroll-seal {
-    display: inline-block; margin-top: 14px;
-    padding: 4px 12px;
-    border: 1.5px solid rgba(160,35,20,.7);
-    color: #9c1a12;
+    display: inline-block; margin-top: 14px; padding: 4px 12px;
+    border: 1.5px solid rgba(160,35,20,.7); color: #9c1a12;
     font-family: "FZKai-Z03","方正小楷简体","STKaiti","KaiTi","FangSong",serif;
-    font-size: 12px; letter-spacing: 2px;
-    transform: rotate(-3deg);
+    font-size: 12px; letter-spacing: 2px; transform: rotate(-3deg);
     opacity: 0; transition: opacity .6s ease .9s;
+    flex-shrink: 0;
   }
   #scrollBox.opened .scroll-seal { opacity: 1; }
 </style>
@@ -349,10 +330,8 @@
 <button id="muteBtn" type="button" aria-label="静音切换">🔊</button>
 <canvas id="fxCanvas"></canvas>
 
-<!-- 常驻左上角 -->
 <div id="cornerCredit">
   <div>制作人：李</div>
-  <div>12小时可见</div>
 </div>
 
 <div id="startScreen">
@@ -398,6 +377,16 @@
         <p>愿此去前程似锦，归来仍是少年心。</p>
         <p>愿山河无恙，人间皆安，灯火长明，诸事顺遂。</p>
         <p>愿新年，胜旧年；愿所念，皆星河。</p>
+        <p>愿晨昏四季，皆有归处；愿行远自迩，笃行不怠。</p>
+        <p>愿春生夏长，秋收冬藏，万事顺意，岁岁安康。</p>
+        <p>愿所遇皆良人，所行皆坦途，所求皆可期。</p>
+        <p>愿少年不惧岁月长，彼方尚有荣光在。</p>
+        <p>愿心中有丘壑，眉目作山河，行稳致远。</p>
+        <p>愿此岁烟火常明，家国安宁，四时安好。</p>
+        <p>愿笔下有神，卷上生花，他日蟾宫折桂。</p>
+        <p>愿旧疾当愈，新愁不扰，喜乐无忧。</p>
+        <p>愿星河长明，人间皆暖，岁岁常欢愉。</p>
+        <p>愿岁岁常欢愉，年年皆胜意；朝朝有清欢，暮暮有温良。</p>
       </div>
       <div class="scroll-seal">跨年大吉</div>
     </div>
@@ -419,49 +408,6 @@
     }
     if (audioCtx.state === 'suspended') audioCtx.resume();
     return audioCtx;
-  }
-  let bgmTimer = null, bgmGain = null, bgmVolume = 0.45, bgmStep = 0;
-  function startBGM() {
-    const ac = ensureAudio();
-    if (!ac || bgmTimer !== null) return;
-    if (!bgmGain) {
-      bgmGain = ac.createGain();
-      bgmGain.gain.setValueAtTime(bgmVolume, ac.currentTime);
-      bgmGain.connect(ac.destination);
-    } else {
-      bgmGain.gain.setTargetAtTime(bgmVolume, ac.currentTime, 0.15);
-    }
-    const melody = [392, 440, 523, 440, 392, 330, 349, 392, 440, 392, 349, 330, 294, 330, 392, 349];
-    const bass = [98, 98, 82, 82, 73, 73, 82, 82];
-    function playNote(freq, duration, volume, type, time) {
-      const osc = ac.createOscillator(), gain = ac.createGain();
-      osc.type = type;
-      osc.frequency.setValueAtTime(freq, time);
-      gain.gain.setValueAtTime(0.0001, time);
-      gain.gain.linearRampToValueAtTime(volume, time + 0.015);
-      gain.gain.exponentialRampToValueAtTime(0.0001, time + duration);
-      osc.connect(gain).connect(bgmGain);
-      osc.start(time);
-      osc.stop(time + duration + 0.02);
-    }
-    function playBeat() {
-      const time = ac.currentTime;
-      playNote(melody[bgmStep % melody.length], 0.22, 0.2, 'triangle', time);
-      playNote(bass[bgmStep % bass.length], 0.24, 0.1, 'sine', time);
-      bgmStep++;
-    }
-    playBeat();
-    bgmTimer = setInterval(playBeat, 260);
-  }
-  function stopBGM() {
-    if (bgmTimer !== null) {
-      clearInterval(bgmTimer);
-      bgmTimer = null;
-    }
-  }
-  function setBGMVolume(volume) {
-    bgmVolume = volume;
-    if (bgmGain && audioCtx) bgmGain.gain.setTargetAtTime(volume, audioCtx.currentTime, 0.2);
   }
   function tone(freq, dur, type, vol, slideTo, delay) {
     const ac = ensureAudio(); if (!ac) return;
@@ -491,12 +437,120 @@
     src.start(start);
   }
 
-  function sfxLaunch() { tone(260 + Math.random()*80, 0.46, 'sawtooth', 0.05, 920 + Math.random()*200); }
-  function sfxBoom() {
-    noiseBurst(0.5, 0.2, 700 + Math.random()*450);
-    tone(110 + Math.random()*26, 0.4, 'sine', 0.17, 38);
-    setTimeout(() => noiseBurst(0.28, 0.07, 2400 + Math.random()*1100), 150);
+  let bgmTimer = null, bgmGain = null;
+  function startBGM() {
+    const ac = ensureAudio();
+    if (!ac || bgmTimer) return;
+    if (!bgmGain) {
+      bgmGain = ac.createGain();
+      bgmGain.gain.value = 0.14;
+      bgmGain.connect(ac.destination);
+    }
+    const melody = [
+      523, 659, 784, 659, 523, 587, 659, 587,
+      523, 659, 784, 880, 784, 659, 587, 523,
+      440, 523, 659, 784, 659, 587, 523, 440,
+      523, 659, 784, 659, 523, 587, 659, 523
+    ];
+    const beatMs = 260;
+    let idx = 0;
+    function playNote(freq, dur) {
+      const t = ac.currentTime;
+      const osc = ac.createOscillator(), g = ac.createGain();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(freq, t);
+      g.gain.setValueAtTime(0.001, t);
+      g.gain.linearRampToValueAtTime(0.22, t + 0.03);
+      g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+      osc.connect(g).connect(bgmGain);
+      osc.start(t); osc.stop(t + dur + 0.02);
+    }
+    function playAccomp(freq, dur) {
+      const t = ac.currentTime;
+      const osc = ac.createOscillator(), g = ac.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, t);
+      g.gain.setValueAtTime(0.001, t);
+      g.gain.linearRampToValueAtTime(0.12, t + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+      osc.connect(g).connect(bgmGain);
+      osc.start(t); osc.stop(t + dur + 0.02);
+    }
+    bgmTimer = setInterval(() => {
+      if (muted) return;
+      const f = melody[idx % melody.length];
+      playNote(f, 0.24);
+      if (idx % 2 === 0) playAccomp(f / 2, 0.35);
+      idx++;
+    }, beatMs);
   }
+  function stopBGM() { if (bgmTimer) { clearInterval(bgmTimer); bgmTimer = null; } }
+
+  // 新烟花音效
+  function sfxLaunch() {
+    const ac = ensureAudio(); if (!ac) return;
+    const t = ac.currentTime;
+    const dur = 0.55 + Math.random() * 0.25;
+    const osc = ac.createOscillator(), gain = ac.createGain();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(180 + Math.random() * 60, t);
+    osc.frequency.exponentialRampToValueAtTime(760 + Math.random() * 240, t + dur);
+    gain.gain.setValueAtTime(0.001, t);
+    gain.gain.linearRampToValueAtTime(0.06, t + 0.08);
+    gain.gain.exponentialRampToValueAtTime(0.001, t + dur);
+    osc.connect(gain).connect(ac.destination);
+    osc.start(t); osc.stop(t + dur + 0.03);
+  }
+
+  function sfxBoom() {
+    const ac = ensureAudio(); if (!ac) return;
+    const now = ac.currentTime;
+
+    const low = ac.createOscillator(), lowGain = ac.createGain();
+    low.type = 'sine';
+    low.frequency.setValueAtTime(95 + Math.random() * 30, now);
+    low.frequency.exponentialRampToValueAtTime(38, now + 0.36);
+    lowGain.gain.setValueAtTime(0.26, now);
+    lowGain.gain.exponentialRampToValueAtTime(0.001, now + 0.42);
+    low.connect(lowGain).connect(ac.destination);
+    low.start(now); low.stop(now + 0.45);
+
+    const dur = 0.45 + Math.random() * 0.25;
+    const size = Math.floor(ac.sampleRate * dur);
+    const buffer = ac.createBuffer(1, size, ac.sampleRate);
+    const data = buffer.getChannelData(0);
+    for (let i = 0; i < size; i++) {
+      const decay = Math.pow(1 - i / size, 1.8);
+      data[i] = (Math.random() * 2 - 1) * decay;
+    }
+    const src = ac.createBufferSource(); src.buffer = buffer;
+    const band = ac.createBiquadFilter();
+    band.type = 'lowpass';
+    band.frequency.setValueAtTime(2400 + Math.random() * 1200, now);
+    band.frequency.exponentialRampToValueAtTime(420, now + dur);
+    const gain = ac.createGain();
+    gain.gain.setValueAtTime(0.22, now);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
+    src.connect(band).connect(gain).connect(ac.destination);
+    src.start(now);
+
+    const crackleSize = Math.floor(ac.sampleRate * 0.5);
+    const cBuffer = ac.createBuffer(1, crackleSize, ac.sampleRate);
+    const cData = cBuffer.getChannelData(0);
+    for (let i = 0; i < crackleSize; i++) {
+      const crack = Math.random() < 0.015 ? (Math.random() * 2 - 1) : 0;
+      cData[i] = crack * (1 - i / crackleSize);
+    }
+    const cSrc = ac.createBufferSource(); cSrc.buffer = cBuffer;
+    const cFilter = ac.createBiquadFilter(); cFilter.type = 'highpass'; cFilter.frequency.value = 2600;
+    const cGain = ac.createGain();
+    cGain.gain.setValueAtTime(0.001, now);
+    cGain.gain.linearRampToValueAtTime(0.07, now + 0.12);
+    cGain.gain.exponentialRampToValueAtTime(0.001, now + 0.55);
+    cSrc.connect(cFilter).connect(cGain).connect(ac.destination);
+    cSrc.start(now + 0.08);
+  }
+
   function sfxClick(i) { const base = 420 + (i % 8)*42; tone(base, 0.14, 'triangle', 0.12, base*1.45); }
   function sfxCaiShenIntro() {
     const notes = [523, 587, 659, 784, 659, 587, 523];
@@ -515,13 +569,8 @@
   muteBtn.addEventListener('click', () => {
     muted = !muted;
     muteBtn.textContent = muted ? '🔇' : '🔊';
-    if (muted) {
-      stopBGM();
-      if (audioCtx) audioCtx.suspend();
-    } else if (audioCtx) {
-      audioCtx.resume();
-      if (started) startBGM();
-    }
+    if (muted) { if (audioCtx) audioCtx.suspend(); }
+    else { if (audioCtx) audioCtx.resume(); if (!bgmTimer) startBGM(); }
   });
 
   const canvas = document.getElementById('fxCanvas');
@@ -550,14 +599,7 @@
   addEventListener('resize', resize);
   resize();
 
-  const PALETTES = [
-    [45, 38, 52],
-    [0, 190, 300],
-    [285, 320, 205],
-    [48, 8, 30],
-    [200, 180, 45]
-  ];
-
+  const PALETTES = [[45,38,52],[0,190,300],[285,320,205],[48,8,30],[200,180,45]];
   function addSpark(p) { if (sparks.length < MAX_SPARKS) sparks.push(p); }
 
   function launchRocket(targetX, targetY, lightMode) {
@@ -573,59 +615,66 @@
     const palette = PALETTES[Math.floor(Math.random()*PALETTES.length)];
     const kinds = ['peony','chrys','ring','willow','crackle','heart','palm'];
     const kind = kinds[Math.floor(Math.random()*kinds.length)];
-    const shrink = lightMode ? 0.72 : 1;
+    const shrink = lightMode ? 0.7 : 1;
 
-    for (let i = 0; i < 18; i++) {
-      addSpark({ x, y, vx: (Math.random()-.5)*2.4, vy: (Math.random()-.5)*2.4, life: 1, decay: .06, hue: palette[0], sat: 12, light: 98, size: 2.6 });
+    for (let i = 0; i < 8; i++) {
+      addSpark({
+        x: x + (Math.random()-.5)*6, y: y + (Math.random()-.5)*6,
+        vx: (Math.random()-.5)*0.8, vy: (Math.random()-.5)*0.8,
+        life: 1, decay: .08, hue: 48, sat: 15, light: 99,
+        size: 3.2, drag: .99, grav: .002
+      });
     }
 
     if (kind === 'peony') {
-      const n = Math.floor(180*shrink), h = palette[0];
+      const n = Math.floor(190 * shrink), h = palette[0];
       for (let i=0;i<n;i++){
-        const ang = Math.random()*Math.PI*2, spd = Math.pow(Math.random(), .55)*4.8 + 1.2;
-        addSpark({ x, y, vx: Math.cos(ang)*spd, vy: Math.sin(ang)*spd, life: 1, decay: .007 + Math.random()*.005, hue: (h+Math.random()*18-9+360)%360, sat: 96, light: 58 + Math.random()*22, size: 1.2 + Math.random()*1.2, drag: .982, grav: .034 });
+        const ang = Math.random()*Math.PI*2;
+        const spd = (0.6 + Math.pow(Math.random(), 0.5) * 4.8);
+        addSpark({ x, y, vx: Math.cos(ang)*spd, vy: Math.sin(ang)*spd, life: 1, decay: .0045 + Math.random()*.004, hue: (h + Math.random()*16 - 8 + 360)%360, sat: 85 + Math.random()*15, light: 55 + Math.random()*26, size: .9 + Math.random()*1.1, drag: .975, grav: .045 });
       }
     } else if (kind === 'chrys') {
-      const n = Math.floor(200*shrink), h = palette[0];
+      const n = Math.floor(210 * shrink), h = palette[0];
       for (let i=0;i<n;i++){
-        const ang = (Math.PI*2*i)/n + Math.random()*.08, spd = 1.8 + Math.random()*4.0;
-        addSpark({ x, y, vx: Math.cos(ang)*spd, vy: Math.sin(ang)*spd, life: 1, decay: .006 + Math.random()*.005, hue: (h+Math.random()*12-6+360)%360, sat: 100, light: 62, size: 1.2 + Math.random()*1.4, drag: .978, grav: .04 });
+        const ang = (Math.PI*2*i)/n + (Math.random()-.5)*.06;
+        const spd = 1.4 + Math.pow(Math.random(), .7) * 4.2;
+        addSpark({ x, y, vx: Math.cos(ang)*spd, vy: Math.sin(ang)*spd, life: 1, decay: .004 + Math.random()*.004, hue: (h + Math.random()*10 - 5 + 360)%360, sat: 96, light: 60 + Math.random()*14, size: .95 + Math.random()*1.2, drag: .973, grav: .052 });
       }
     } else if (kind === 'ring') {
       for (let r=0;r<3;r++){
-        const h = palette[r % palette.length], spdBase = 1.6 + r*1.5, n = Math.floor(80*shrink);
+        const h = palette[r % palette.length], spdBase = 1.2 + r * 1.45, n = Math.floor(72 * shrink);
         for (let i=0;i<n;i++){
           const ang = (Math.PI*2*i)/n;
-          addSpark({ x, y, vx: Math.cos(ang)*spdBase, vy: Math.sin(ang)*spdBase, life: 1, decay: .01, hue: h, sat: 95, light: 60, size: 1.1 + r*.4, drag: .98, grav: .028 });
+          addSpark({ x, y, vx: Math.cos(ang)*spdBase, vy: Math.sin(ang)*spdBase, life: 1, decay: .007 + Math.random()*.003, hue: h, sat: 90, light: 58 + Math.random()*12, size: .9 + r*.35, drag: .978, grav: .035 });
         }
       }
     } else if (kind === 'willow') {
-      const n = Math.floor(150*shrink), h = palette[1];
+      const n = Math.floor(160 * shrink), h = palette[1];
       for (let i=0;i<n;i++){
-        const ang = Math.random()*Math.PI*2, spd = 1.0 + Math.random()*2.6;
-        addSpark({ x, y, vx: Math.cos(ang)*spd*.7, vy: Math.sin(ang)*spd*.7 + .8, life: 1, decay: .004, hue: (h+Math.random()*16-8+360)%360, sat: 100, light: 60, size: 1.1 + Math.random()*1.1, drag: .992, grav: .085 });
+        const ang = Math.random()*Math.PI*2, spd = 0.7 + Math.random()*2.4;
+        addSpark({ x, y, vx: Math.cos(ang)*spd*.65, vy: Math.sin(ang)*spd*.65 + .5, life: 1, decay: .0032 + Math.random()*.002, hue: (h + Math.random()*14 - 7 + 360)%360, sat: 95, light: 58 + Math.random()*12, size: .9 + Math.random()*1.0, drag: .993, grav: .095 });
       }
     } else if (kind === 'crackle') {
-      const n = Math.floor(160*shrink), h = palette[0];
+      const n = Math.floor(170 * shrink), h = palette[0];
       for (let i=0;i<n;i++){
-        const ang = Math.random()*Math.PI*2, spd = .6 + Math.random()*4.0;
-        addSpark({ x, y, vx: Math.cos(ang)*spd, vy: Math.sin(ang)*spd, life: 1, decay: .02 + Math.random()*.02, hue: (h+Math.random()*30-15+360)%360, sat: 65, light: 78, size: .9 + Math.random()*1.6, drag: .975, grav: .03 });
+        const ang = Math.random()*Math.PI*2, spd = 0.4 + Math.random()*4.2;
+        addSpark({ x, y, vx: Math.cos(ang)*spd, vy: Math.sin(ang)*spd, life: 1, decay: .015 + Math.random()*.02, hue: (h + Math.random()*26 - 13 + 360)%360, sat: 45 + Math.random()*30, light: 72 + Math.random()*20, size: .7 + Math.random()*1.3, drag: .972, grav: .038 });
       }
     } else if (kind === 'heart') {
-      const n = Math.floor(130*shrink), h = palette[2];
+      const n = Math.floor(140 * shrink), h = palette[2];
       for (let i=0;i<n;i++){
         const t = (Math.PI*2*i)/n;
         const hx = 16*Math.pow(Math.sin(t),3);
         const hy = -(13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t));
-        addSpark({ x, y, vx: hx*.13, vy: hy*.13, life: 1, decay: .009, hue: h, sat: 98, light: 62, size: 1.2 + Math.random()*.8, drag: .985, grav: .02 });
+        addSpark({ x, y, vx: hx*.12, vy: hy*.12, life: 1, decay: .006 + Math.random()*.004, hue: h, sat: 92, light: 60, size: .95 + Math.random()*.7, drag: .982, grav: .028 });
       }
     } else {
-      const n = Math.floor(16*shrink);
+      const n = Math.floor(14 * shrink);
       for (let i=0;i<n;i++){
-        const ang = -Math.PI/2 + (i - n/2)*.16 + (Math.random()-.5)*.05;
+        const ang = -Math.PI/2 + (i - n/2)*.17 + (Math.random()-.5)*.04;
         for (let j=0;j<8;j++){
-          const spd = 2.6 + Math.random()*2.4;
-          addSpark({ x, y, vx: Math.cos(ang)*spd, vy: Math.sin(ang)*spd, life: 1, decay: .0055, hue: (palette[0]+Math.random()*14-7+360)%360, sat: 100, light: 62, size: 1.2 + Math.random()*1.2, drag: .986, grav: .062 });
+          const spd = 2.2 + Math.random()*2.4;
+          addSpark({ x, y, vx: Math.cos(ang)*spd, vy: Math.sin(ang)*spd, life: 1, decay: .0045 + Math.random()*.002, hue: (palette[0] + Math.random()*12 - 6 + 360)%360, sat: 90, light: 60, size: .95 + Math.random()*1.0, drag: .984, grav: .07 });
         }
       }
     }
@@ -642,18 +691,13 @@
 
   function loop() {
     ctx.clearRect(0, 0, innerWidth, innerHeight);
-
     for (const s of stars) {
-      if (s.twinkle) {
-        s.a += s.da;
-        if (s.a < .14 || s.a > .92) s.da *= -1;
-      }
+      if (s.twinkle) { s.a += s.da; if (s.a < .14 || s.a > .92) s.da *= -1; }
       ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI*2);
       ctx.fillStyle = `hsla(${s.hue}, 38%, 92%, ${s.a})`;
       if (s.r > 1.2) { ctx.shadowBlur = 4; ctx.shadowColor = `hsla(${s.hue}, 60%, 90%, .8)`; }
       ctx.fill(); ctx.shadowBlur = 0;
     }
-
     for (let i = rockets.length - 1; i >= 0; i--) {
       const r = rockets[i];
       r.t += 1 / (r.dur * 60);
@@ -661,7 +705,6 @@
       const ease = 1 - Math.pow(1 - p, 2.4);
       r.x = r.sx + (r.tx - r.sx) * ease;
       r.y = r.sy + (r.ty - r.sy) * ease;
-
       r.trail.push({ x: r.x, y: r.y });
       if (r.trail.length > 10) r.trail.shift();
       for (let j = 0; j < r.trail.length; j++) {
@@ -674,10 +717,8 @@
       ctx.fillStyle = `hsla(${r.hue}, 70%, 94%, .95)`;
       ctx.shadowBlur = 12; ctx.shadowColor = `hsl(${r.hue}, 100%, 75%)`;
       ctx.fill(); ctx.shadowBlur = 0;
-
       if (p >= 1) { burstAt(r.tx, r.ty, r.light); rockets.splice(i, 1); }
     }
-
     for (let i = sparks.length - 1; i >= 0; i--) {
       const p = sparks[i];
       const prevX = p.x, prevY = p.y;
@@ -687,43 +728,33 @@
       p.vx *= drag; p.vy *= drag;
       p.life -= p.decay;
       if (p.life <= 0) { sparks.splice(i, 1); continue; }
-
       const sat = p.sat !== undefined ? p.sat : 95;
       const light = p.light !== undefined ? p.light : 66;
       const alpha = Math.max(0, Math.min(1, p.life));
-
       ctx.beginPath();
       ctx.moveTo(prevX, prevY);
       ctx.lineTo(p.x, p.y);
       ctx.strokeStyle = `hsla(${p.hue}, ${sat}%, ${light}%, ${alpha})`;
-      ctx.lineWidth = Math.max(.4, (p.size || 1.4) * p.life);
+      ctx.lineWidth = Math.max(.3, (p.size || 1.2) * p.life * 0.9);
       ctx.lineCap = 'round';
       ctx.stroke();
-
-      if (p.life > .35) {
+      if (p.life > .25) {
         ctx.beginPath();
-        ctx.arc(p.x, p.y, Math.max(.4, (p.size||1.4)*p.life*.7), 0, Math.PI*2);
-        ctx.fillStyle = `hsla(${p.hue}, ${sat}%, ${Math.min(96, light+14)}%, ${alpha*.9})`;
+        ctx.arc(p.x, p.y, Math.max(.3, (p.size||1.2)*p.life*.55), 0, Math.PI*2);
+        ctx.fillStyle = `hsla(${p.hue}, ${sat}%, ${Math.min(97, light+16)}%, ${alpha*.95})`;
         ctx.fill();
       }
     }
-
     drawPlum();
     requestAnimationFrame(loop);
   }
   requestAnimationFrame(loop);
 
-  // 梅花
   const plumCanvas = document.getElementById('plumCanvas');
   const pctx = plumCanvas.getContext('2d');
-  let plums = [];
-  let plumActive = false;
-  let plumStarted = 0;
+  let plums = [], plumActive = false, plumStarted = 0;
 
-  function resizePlum() {
-    plumCanvas.width = innerWidth;
-    plumCanvas.height = innerHeight;
-  }
+  function resizePlum() { plumCanvas.width = innerWidth; plumCanvas.height = innerHeight; }
   addEventListener('resize', () => { resizePlum(); resize(); });
   resizePlum();
 
@@ -748,18 +779,15 @@
     if (!plumActive) return;
     pctx.clearRect(0, 0, innerWidth, innerHeight);
     const now = performance.now();
-
     for (const p of plums) {
       const t = (now - p.born) / 1200;
       if (t <= 0) continue;
       const grow = Math.min(1, t);
       const r = p.r * (0.4 + 0.6 * grow);
       const alpha = p.alpha * grow;
-
       pctx.save();
       pctx.translate(p.x, p.y);
       pctx.rotate(p.rot);
-
       for (let k = 0; k < p.petals; k++) {
         const ang = (Math.PI * 2 * k) / p.petals;
         pctx.save();
@@ -776,7 +804,6 @@
       pctx.arc(0, 0, r * 0.18, 0, Math.PI * 2);
       pctx.fillStyle = `hsla(46, 100%, 78%, ${alpha})`;
       pctx.fill();
-
       pctx.restore();
     }
   }
@@ -792,7 +819,6 @@
   const guideRing = document.getElementById('guideRing');
   const starBtn = document.getElementById('starBtn');
 
-  // 开场中间大字
   const mainLine = "跨年夜快乐";
   let charIdx = 0;
   [...mainLine].forEach(ch => {
@@ -966,13 +992,16 @@
   let scrollOpened = false;
 
   function enterVillage() {
-    setBGMVolume(0.36);
     mainScene.classList.remove('show');
     mainScene.style.display = 'none';
     btn.classList.remove('ready');
     btn.style.display = 'none';
     hint.classList.remove('show');
     if (fireworkTimer) { clearInterval(fireworkTimer); fireworkTimer = null; }
+
+    if (bgmGain && audioCtx) {
+      bgmGain.gain.setTargetAtTime(0.085, audioCtx.currentTime, 0.25);
+    }
 
     stage2.classList.add('show');
     plumActive = true;
