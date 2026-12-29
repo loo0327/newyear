@@ -420,6 +420,49 @@
     if (audioCtx.state === 'suspended') audioCtx.resume();
     return audioCtx;
   }
+  let bgmTimer = null, bgmGain = null, bgmVolume = 0.3, bgmStep = 0;
+  function startBGM() {
+    const ac = ensureAudio();
+    if (!ac || bgmTimer !== null) return;
+    if (!bgmGain) {
+      bgmGain = ac.createGain();
+      bgmGain.gain.setValueAtTime(bgmVolume, ac.currentTime);
+      bgmGain.connect(ac.destination);
+    } else {
+      bgmGain.gain.setTargetAtTime(bgmVolume, ac.currentTime, 0.15);
+    }
+    const melody = [392, 440, 523, 440, 392, 330, 349, 392, 440, 392, 349, 330, 294, 330, 392, 349];
+    const bass = [98, 98, 82, 82, 73, 73, 82, 82];
+    function playNote(freq, duration, volume, type, time) {
+      const osc = ac.createOscillator(), gain = ac.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, time);
+      gain.gain.setValueAtTime(0.0001, time);
+      gain.gain.linearRampToValueAtTime(volume, time + 0.015);
+      gain.gain.exponentialRampToValueAtTime(0.0001, time + duration);
+      osc.connect(gain).connect(bgmGain);
+      osc.start(time);
+      osc.stop(time + duration + 0.02);
+    }
+    function playBeat() {
+      const time = ac.currentTime;
+      playNote(melody[bgmStep % melody.length], 0.22, 0.12, 'triangle', time);
+      playNote(bass[bgmStep % bass.length], 0.24, 0.08, 'sine', time);
+      bgmStep++;
+    }
+    playBeat();
+    bgmTimer = setInterval(playBeat, 260);
+  }
+  function stopBGM() {
+    if (bgmTimer !== null) {
+      clearInterval(bgmTimer);
+      bgmTimer = null;
+    }
+  }
+  function setBGMVolume(volume) {
+    bgmVolume = volume;
+    if (bgmGain && audioCtx) bgmGain.gain.setTargetAtTime(volume, audioCtx.currentTime, 0.2);
+  }
   function tone(freq, dur, type, vol, slideTo, delay) {
     const ac = ensureAudio(); if (!ac) return;
     const t = ac.currentTime + (delay || 0);
@@ -472,8 +515,13 @@
   muteBtn.addEventListener('click', () => {
     muted = !muted;
     muteBtn.textContent = muted ? '🔇' : '🔊';
-    if (muted && audioCtx) audioCtx.suspend();
-    else if (audioCtx) audioCtx.resume();
+    if (muted) {
+      stopBGM();
+      if (audioCtx) audioCtx.suspend();
+    } else if (audioCtx) {
+      audioCtx.resume();
+      if (started) startBGM();
+    }
   });
 
   const canvas = document.getElementById('fxCanvas');
@@ -762,6 +810,7 @@
     started = true;
     ensureAudio();
     sfxCaiShenIntro();
+    startBGM();
     sfxLaunch();
     startScreen.classList.add('hidden');
     startScreen.style.display = 'none';
@@ -917,6 +966,7 @@
   let scrollOpened = false;
 
   function enterVillage() {
+    setBGMVolume(0.23);
     mainScene.classList.remove('show');
     mainScene.style.display = 'none';
     btn.classList.remove('ready');
