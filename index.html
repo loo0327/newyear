@@ -50,20 +50,21 @@
     position: relative; z-index: 4; width: 86px; height: 86px;
     border: 2px solid #b8322a; color: #d84a3a;
     display: flex; align-items: center; justify-content: center;
-    font-family: "KaiTi","STKaiti",serif; font-size: 40px; font-weight: 900;
+    font-family: "KaiTi","STKaiti","FangSong",serif; font-size: 40px; font-weight: 900;
     background: rgba(120,16,20,.16);
     box-shadow: 0 0 24px rgba(200,50,40,.28), inset 0 0 18px rgba(200,50,40,.2);
     transform: rotate(-4deg);
   }
   .start-title {
     position: relative; z-index: 4;
-    font-family: "KaiTi","STKaiti","LiSu",serif;
+    font-family: "KaiTi","STKaiti","FangSong",serif;
     font-size: clamp(1.6rem, 6.4vw, 2.7rem);
     font-weight: 900; color: #f7e3b3; letter-spacing: 6px; text-align: center;
     text-shadow: 0 0 14px rgba(230,180,90,.55), 0 2px 0 #4a0d0d;
   }
   .start-sub {
-    position: relative; z-index: 4; font-family: "KaiTi","STKaiti",serif;
+    position: relative; z-index: 4;
+    font-family: "KaiTi","STKaiti","FangSong",serif;
     font-size: 13px; color: rgba(230,200,150,.58); letter-spacing: 3px; margin-top: -12px;
   }
   .defrost-tag {
@@ -78,26 +79,44 @@
     border: 1px solid #d4af62; border-radius: 4px;
     background: linear-gradient(180deg, #2a0a0c 0%, #4a1013 55%, #240708 100%);
     color: #f4dca6; font-size: 19px; font-weight: 900;
-    font-family: "KaiTi","STKaiti",serif; letter-spacing: 4px;
+    font-family: "KaiTi","STKaiti","FangSong",serif; letter-spacing: 4px;
     cursor: pointer; pointer-events: auto;
     box-shadow: 0 0 22px rgba(210,150,60,.3), inset 0 0 18px rgba(210,150,60,.14);
   }
   #starBtn::after { content: ""; position: absolute; inset: 4px; border: 1px solid rgba(212,175,98,.35); pointer-events: none; }
   #starBtn:active { transform: translateY(2px) scale(.98); }
+
+  /* 开场：左上角小字 + 中间大字 */
   #fireworkIntro {
     position: fixed; inset: 0; z-index: 85;
-    display: none; align-items: center; justify-content: center; pointer-events: none;
+    display: none; align-items: center; justify-content: center;
+    pointer-events: none;
   }
   #fireworkIntro.show { display: flex; }
-  .intro-title {
-    text-align: center; padding: 0 20px;
-    font-family: "KaiTi","STKaiti","LiSu",serif;
-    font-size: clamp(1.35rem, 5.4vw, 2.6rem);
-    font-weight: 900; line-height: 1.7; color: #f8e6bb;
-    text-shadow: 0 0 12px rgba(240,190,100,.7), 0 0 32px rgba(190,50,30,.55);
+  .intro-corner {
+    position: absolute; top: 18px; left: 20px; z-index: 2;
+    font-family: "KaiTi","STKaiti","FangSong",serif;
+    font-size: 13px; line-height: 1.7; letter-spacing: 2px;
+    color: rgba(248,230,187,.8);
+    text-shadow: 0 0 8px rgba(240,190,100,.5);
+    opacity: 0; animation: cornerFade .6s ease forwards;
   }
-  .intro-title span { display: inline-block; opacity: 0; transform: translateY(16px); animation: introChar .42s ease forwards; }
+  @keyframes cornerFade { to { opacity: 1; } }
+  .intro-center {
+    text-align: center;
+    font-family: "KaiTi","STKaiti","FangSong",serif;
+    font-size: clamp(1.5rem, 6vw, 2.8rem);
+    font-weight: 900; color: #f8e6bb;
+    text-shadow: 0 0 12px rgba(240,190,100,.7), 0 0 32px rgba(190,50,30,.55);
+    letter-spacing: 4px;
+  }
+  .intro-center span {
+    display: inline-block; opacity: 0; transform: translateY(16px);
+    animation: introChar .42s ease forwards;
+  }
   @keyframes introChar { to { opacity: 1; transform: translateY(0); } }
+
+  /* 主场景 */
   #mainScene {
     position: fixed; inset: 0; z-index: 10; display: none;
     background: radial-gradient(ellipse at 50% 88%, #0c1526 0%, #060a14 48%, #020308 100%);
@@ -108,7 +127,7 @@
     margin: 0 0 22px; font-size: clamp(1.4rem, 6vw, 2.5rem);
     font-weight: 900; color: #f6e6c2;
     text-shadow: 0 0 10px rgba(255,220,150,.55), 0 0 28px rgba(160,60,30,.5);
-    text-align: center; font-family: "KaiTi","STKaiti",serif; letter-spacing: 4px;
+    text-align: center; font-family: "KaiTi","STKaiti","FangSong",serif; letter-spacing: 4px;
   }
   .card {
     width: min(88vw, 440px); min-height: 156px; padding: 24px 20px;
@@ -126,19 +145,19 @@
     display: inline-block; font-size: clamp(1.05rem,4.4vw,1.5rem);
     font-weight: 900; color: #f7ead0; text-shadow: 0 0 8px rgba(255,210,120,.35);
     opacity: 0; transform: translateY(10px);
-    animation: charIn .4s ease forwards; font-family: "KaiTi","STKaiti",serif;
+    animation: charIn .4s ease forwards; font-family: "KaiTi","STKaiti","FangSong",serif;
   }
   @keyframes charIn { to { opacity: 1; transform: translateY(0); } }
   .slide-text {
     display: inline-block; font-size: clamp(1rem,4.2vw,1.45rem);
     font-weight: 900; color: #f7ead0; text-shadow: 0 0 10px rgba(255,190,90,.4);
-    font-family: "KaiTi","STKaiti",serif; opacity: 0; animation: slideIn .55s ease forwards;
+    font-family: "KaiTi","STKaiti","FangSong",serif; opacity: 0; animation: slideIn .55s ease forwards;
   }
   @keyframes slideIn { from { opacity: 0; transform: translateX(-24px); } to { opacity: 1; transform: translateX(0); } }
   .flip-text {
     display: inline-block; font-size: clamp(1rem,4.2vw,1.45rem);
     font-weight: 900; color: #f7ead0; text-shadow: 0 0 10px rgba(255,190,90,.4);
-    font-family: "KaiTi","STKaiti",serif; transform: perspective(500px) rotateX(88deg);
+    font-family: "KaiTi","STKaiti","FangSong",serif; transform: perspective(500px) rotateX(88deg);
     opacity: 0; animation: flipIn .6s ease forwards;
   }
   @keyframes flipIn { to { transform: perspective(500px) rotateX(0); opacity: 1; } }
@@ -147,7 +166,7 @@
     font-weight: 900; cursor: pointer; color: #f4dca6;
     border: 1px solid #d4af62;
     background: linear-gradient(180deg, rgba(42,10,12,.94), rgba(30,6,8,.94));
-    font-family: "KaiTi","STKaiti",serif; letter-spacing: 2px;
+    font-family: "KaiTi","STKaiti","FangSong",serif; letter-spacing: 2px;
     box-shadow: 0 0 18px rgba(210,150,60,.32), inset 0 0 14px rgba(210,150,60,.12);
     opacity: 0; pointer-events: none; transition: opacity .35s ease;
   }
@@ -158,12 +177,12 @@
   .hint {
     position: fixed; bottom: 10px; left: 0; right: 0; text-align: center; z-index: 15;
     font-size: 12px; color: rgba(220,200,170,.42); letter-spacing: 2px; pointer-events: none;
-    font-family: "KaiTi","STKaiti",serif; opacity: 0; transition: opacity .7s ease;
+    font-family: "KaiTi","STKaiti","FangSong",serif; opacity: 0; transition: opacity .7s ease;
   }
   .hint.show { opacity: 1; }
   .lyricFloat {
     position: fixed; z-index: 16; pointer-events: none;
-    font-family: "KaiTi","STKaiti",serif; font-size: 14px;
+    font-family: "KaiTi","STKaiti","FangSong",serif; font-size: 14px;
     color: rgba(255,220,140,.48); text-shadow: 0 0 10px rgba(255,180,60,.5);
     white-space: nowrap; animation: lyricRise 4.2s ease-out forwards;
   }
@@ -174,128 +193,140 @@
   }
  #stage2 {
     position: fixed; inset: 0; z-index: 200;
-    display: none; overflow: hidden; background: #05060c;
+    display: none; overflow: hidden;
+    background:
+      radial-gradient(ellipse at 50% 30%, #2a120d 0%, #160806 48%, #070302 100%);
   }
   #stage2.show { display: block; }
-  .village-scene {
-    position: absolute; inset: 0;
-    transform-origin: 50% 60%; transform: scale(1);
-    transition: transform 1.1s cubic-bezier(.22,.85,.3,1), filter 1.1s ease;
+  #stage2::before {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background-image:
+      repeating-linear-gradient(45deg, rgba(230,185,100,.035) 0 1px, transparent 1px 20px),
+      repeating-linear-gradient(-45deg, rgba(230,185,100,.035) 0 1px, transparent 1px 20px);
   }
-  #stage2.zoom .village-scene {
-    transform: scale(1.55) translateY(2%);
-    filter: brightness(.9) saturate(1.02);
+  .plumCanvas {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    z-index: 2; pointer-events: none;
   }
-  .village-svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-  .snowFlake {
-    position: fixed; top: -10px; z-index: 201; pointer-events: none;
-    color: rgba(255,240,210,.72); font-size: 12px;
-    animation: snowFall linear forwards;
+  #guideRing {
+    position: absolute; left: 50%; top: 50%;
+    width: 86px; height: 86px;
+    transform: translate(-50%, -50%) scale(.8);
+    border-radius: 50%;
+    border: 2px solid rgba(240,205,120,.85);
+    box-shadow: 0 0 24px rgba(240,200,100,.55), inset 0 0 18px rgba(240,200,100,.25);
+    z-index: 12; pointer-events: none;
+    opacity: 0;
+    transition: opacity .6s ease, transform .6s cubic-bezier(.2,1.4,.4,1);
+    animation: ringPulse 1.6s ease-in-out infinite;
   }
-  @keyframes snowFall {
-    from { transform: translateY(0) translateX(0); opacity: .9; }
-    to { transform: translateY(105vh) translateX(18px); opacity: .08; }
+  #guideRing.show { opacity: 1; transform: translate(-50%,-50%) scale(1); }
+  @keyframes ringPulse {
+    0%,100% { box-shadow: 0 0 20px rgba(240,200,100,.45), inset 0 0 14px rgba(240,200,100,.2); }
+    50% { box-shadow: 0 0 42px rgba(255,220,130,.9), inset 0 0 24px rgba(255,220,130,.4); }
   }
-  #doorBtn {
-    position: absolute; left: 50%; top: 61%;
-    transform: translate(-50%, -50%);
-    width: 31vw; max-width: 184px; height: 35vh; max-height: 285px;
-    border: 4px solid #120804; border-radius: 3px 3px 1px 1px;
-    background: transparent; cursor: pointer; padding: 0; z-index: 8;
-    box-shadow: 0 0 40px rgba(0,0,0,.92), 0 0 24px rgba(255,90,30,.2);
-    overflow: hidden; pointer-events: auto;
-  }
-  .door-panel {
-    position: absolute; top: 0; bottom: 0; width: 50%;
-    background:
-      repeating-linear-gradient(90deg, rgba(0,0,0,.18) 0 2px, transparent 2px 14px),
-      repeating-linear-gradient(0deg, rgba(0,0,0,.24) 0 3px, transparent 3px 34px),
-      linear-gradient(180deg, #46140b, #2a0a05 66%, #160402);
-    transition: transform .95s cubic-bezier(.22,.85,.3,1), filter .95s ease;
-  }
-  .door-panel.left { left: 0; border-right: 2px solid #0d0402; }
-  .door-panel.right { right: 0; border-left: 2px solid #0d0402; }
-  .door-void {
-    position: absolute; inset: 0;
-    background: radial-gradient(ellipse at 50% 44%, #fff6cf 0%, #ffc86e 30%, #c96a1c 62%, #3c1000 100%);
-    z-index: -1; opacity: 0; transition: opacity .7s ease;
-  }
-  #doorBtn.open .door-panel.left { transform: perspective(620px) rotateY(-78deg) translateX(-22%); filter: brightness(.5); }
-  #doorBtn.open .door-panel.right { transform: perspective(620px) rotateY(78deg) translateX(22%); filter: brightness(.5); }
-  #doorBtn.open .door-void { opacity: 1; }
-  .door-knocker {
-    position: absolute; left: 50%; top: 52%;
-    width: 28px; height: 28px; border-radius: 50%;
-    border: 3px solid #b8923f; transform: translate(-50%, -50%);
-    box-shadow: 0 0 10px rgba(210,160,70,.55); z-index: 2;
-    transition: transform .4s ease, opacity .4s ease;
-  }
-  #doorBtn.open .door-knocker { opacity: 0; transform: translate(-50%,-50%) scale(.4); }
-  .door-fu {
-    position: absolute; left: 50%; top: 15%; transform: translateX(-50%);
-    font-family: "KaiTi","STKaiti",serif; font-size: 25px; font-weight: 900;
-    color: #e4c374; text-shadow: 0 0 10px rgba(200,80,20,.75); z-index: 3;
-    transition: opacity .35s ease;
-  }
-  #doorBtn.open .door-fu { opacity: 0; }
-  #doorGlow {
-    position: absolute; inset: 0; z-index: 9; pointer-events: none;
-    background: radial-gradient(circle at 50% 62%, rgba(255,196,90,.42), transparent 58%);
-    opacity: 0; transition: opacity 1s ease;
-  }
-  #stage2.zoom #doorGlow { opacity: 1; }
-  #scrollWrap {
-    position: absolute; left: 50%; top: 44%;
-    transform: translate(-50%, -50%);
-    z-index: 14; pointer-events: none;
-    width: 0; overflow: hidden; opacity: 0;
-    transition: width 1s cubic-bezier(.2,.85,.3,1), opacity .7s ease;
+  #scrollBox {
+    position: absolute; left: 50%; top: 50%;
+    transform: translate(-50%, -50%) scale(.92);
+    width: min(84vw, 380px);
+    z-index: 10; cursor: pointer;
+    opacity: 0;
+    transition: opacity .8s ease, transform .8s cubic-bezier(.2,1.2,.4,1);
     display: flex; flex-direction: column; align-items: center;
+    pointer-events: none;
   }
-  #scrollWrap.show { width: min(86vw, 380px); opacity: 1; }
+  #scrollBox.show {
+    opacity: 1; transform: translate(-50%,-50%) scale(1);
+    pointer-events: auto;
+  }
+  #scrollBox.opened { cursor: default; pointer-events: none; }
+
   .scroll-rod {
-    width: 100%; height: 10px;
-    background: linear-gradient(180deg, #f2d690, #b8892c 65%, #6f4a12);
-    border-radius: 999px; box-shadow: 0 0 14px rgba(220,170,70,.55);
-    opacity: 0; transition: opacity .4s ease .5s;
+    width: 100%; height: 12px; border-radius: 999px;
+    background: linear-gradient(180deg, #f3d999, #b98a2c 60%, #6d4810);
+    box-shadow: 0 0 16px rgba(220,170,70,.55);
+    position: relative; z-index: 2;
   }
-  #scrollWrap.show .scroll-rod { opacity: 1; }
-  .scroll-body {
-    width: 100%;
-    background: linear-gradient(180deg, #f3e6c4 0%, #e6d2a4 55%, #d5bd88 100%);
-    border-left: 1px solid rgba(140,95,30,.35);
-    border-right: 1px solid rgba(140,95,30,.35);
-    box-shadow: 0 0 28px rgba(0,0,0,.55), inset 0 0 22px rgba(140,95,30,.18);
-    padding: 18px 16px 20px; text-align: center; color: #5a1a0c;
-    font-family: "KaiTi","STKaiti",serif;
-    position: relative; max-height: 0; opacity: 0;
-    transition: max-height .9s cubic-bezier(.2,.85,.3,1) .25s, opacity .7s ease .3s;
+  .scroll-rod::before, .scroll-rod::after {
+    content: ""; position: absolute; top: 50%; width: 14px; height: 14px;
+    background: radial-gradient(circle at 40% 35%, #fff0bf, #c99a3a 60%, #6e4a10);
+    border-radius: 50%; transform: translateY(-50%);
+    box-shadow: 0 0 10px rgba(230,180,80,.7);
   }
-  #scrollWrap.show .scroll-body { max-height: 240px; opacity: 1; }
-  .scroll-body::before { content: ""; position: absolute; inset: 8px; border: 1px solid rgba(140,80,20,.38); pointer-events: none; }
-  .scroll-main {
-    font-size: clamp(1.25rem, 4.8vw, 1.7rem);
-    font-weight: 900; letter-spacing: 4px; color: #8a140f;
-    text-shadow: 0 1px 0 rgba(255,245,210,.65);
+  .scroll-rod::before { left: -7px; }
+  .scroll-rod::after { right: -7px; }
+
+  .scroll-paper {
+    width: 94%;
+    background:
+      repeating-linear-gradient(90deg, rgba(120,80,30,.05) 0 1px, transparent 1px 6px),
+      linear-gradient(180deg, #f6e8c6 0%, #ecd7a8 48%, #d9bf86 100%);
+    border-left: 1px solid rgba(140,95,30,.4);
+    border-right: 1px solid rgba(140,95,30,.4);
+    box-shadow: 0 0 32px rgba(0,0,0,.6), inset 0 0 28px rgba(140,95,30,.2);
+    overflow: hidden;
+    max-height: 92px;
+    transition: max-height 1.1s cubic-bezier(.2,.85,.3,1);
+    position: relative;
+    padding: 18px 16px 22px;
+    text-align: center;
   }
-  .scroll-sub { margin-top: 10px; font-size: 14px; letter-spacing: 3px; color: #6c4a22; }
+  #scrollBox.opened .scroll-paper { max-height: 460px; }
+  .scroll-paper::before {
+    content: ""; position: absolute; inset: 8px;
+    border: 1px solid rgba(150,90,25,.38);
+    pointer-events: none;
+  }
+  .scroll-paper::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background-image: radial-gradient(rgba(255,240,200,.35) 1px, transparent 1px);
+    background-size: 3px 3px;
+    opacity: .35;
+    mix-blend-mode: overlay;
+  }
+
+  .gold-text {
+    font-family: "KaiTi","STKaiti","FangSong",serif;
+    font-weight: 900;
+    color: #d9a53a;
+    background: linear-gradient(180deg, #fff3c4 0%, #e6b84e 35%, #b47a1e 70%, #f5dc96 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 0 10px rgba(210,150,50,.18);
+    position: relative;
+  }
+  .scroll-title {
+    font-size: clamp(1.25rem, 4.9vw, 1.8rem);
+    letter-spacing: 4px;
+    margin-bottom: 8px;
+  }
+  .scroll-sub {
+    font-size: clamp(.82rem, 3.3vw, 1rem);
+    letter-spacing: 3px;
+    margin-bottom: 14px;
+  }
+  .scroll-verse {
+    font-size: clamp(.82rem, 3.2vw, .98rem);
+    line-height: 1.95;
+    letter-spacing: 2px;
+    text-align: center;
+    opacity: 0;
+    transition: opacity .9s ease .65s;
+  }
+  #scrollBox.opened .scroll-verse { opacity: 1; }
+  .scroll-verse p { margin: 0 0 6px; }
   .scroll-seal {
-    display: inline-block; margin-top: 12px; padding: 3px 10px;
-    border: 1px solid rgba(150,30,20,.65);
-    color: #9c1a12; font-size: 12px; letter-spacing: 2px;
+    display: inline-block; margin-top: 14px;
+    padding: 4px 12px;
+    border: 1.5px solid rgba(160,35,20,.7);
+    color: #9c1a12;
+    font-family: "KaiTi","STKaiti","FangSong",serif;
+    font-size: 12px; letter-spacing: 2px;
     transform: rotate(-3deg);
+    opacity: 0; transition: opacity .6s ease .9s;
   }
-  .goldDust {
-    position: fixed; top: -20px; z-index: 13; pointer-events: none;
-    width: 5px; height: 5px; border-radius: 50%;
-    background: radial-gradient(circle, #fff6bf, #e6ab40 60%, transparent);
-    box-shadow: 0 0 10px rgba(240,190,80,.95);
-    animation: dustFall linear forwards;
-  }
-  @keyframes dustFall {
-    from { transform: translateY(0); opacity: 1; }
-    to { transform: translateY(110vh); opacity: .08; }
-  }
+  #scrollBox.opened .scroll-seal { opacity: 1; }
 </style>
 </head>
 <body>
@@ -331,204 +362,28 @@
 <button id="btn" type="button">启岁</button>
 <div class="hint" id="hint">点击屏幕任意处，烟花自底升空</div>
 
-<!-- 第二幕：重画写实冬夜老屋 -->
 <div id="stage2">
-  <div class="village-scene">
-    <svg class="village-svg" viewBox="0 0 390 700" preserveAspectRatio="xMidYMid slice">
-      <defs>
-        <linearGradient id="skyG" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#0a1224"/>
-          <stop offset="50%" stop-color="#070b16"/>
-          <stop offset="100%" stop-color="#020308"/>
-        </linearGradient>
-        <linearGradient id="snowG" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#6d7a92"/>
-          <stop offset="45%" stop-color="#3d475c"/>
-          <stop offset="100%" stop-color="#161b26"/>
-        </linearGradient>
-        <linearGradient id="wallG" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#34261f"/>
-          <stop offset="55%" stop-color="#221610"/>
-          <stop offset="100%" stop-color="#110b07"/>
-        </linearGradient>
-        <linearGradient id="roofG" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#dfe7f5"/>
-          <stop offset="45%" stop-color="#9aa8c0"/>
-          <stop offset="100%" stop-color="#4b566c"/>
-        </linearGradient>
-        <radialGradient id="lampGlow" cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stop-color="#ffb65a" stop-opacity=".85"/>
-          <stop offset="100%" stop-color="#ffb65a" stop-opacity="0"/>
-        </radialGradient>
-        <radialGradient id="moonGlow" cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stop-color="#fff1c2" stop-opacity=".75"/>
-          <stop offset="100%" stop-color="#fff1c2" stop-opacity="0"/>
-        </radialGradient>
-        <filter id="soft" x="-30%" y="-30%" width="160%" height="160%">
-          <feGaussianBlur stdDeviation="5"/>
-        </filter>
-      </defs>
+  <canvas class="plumCanvas" id="plumCanvas"></canvas>
 
-      <!-- 夜空 -->
-      <rect width="390" height="700" fill="url(#skyG)"/>
-      <g fill="#e8e0cd" opacity=".6">
-        <circle cx="44" cy="68" r="1"/>
-        <circle cx="98" cy="116" r="0.8"/>
-        <circle cx="152" cy="54" r="1.1"/>
-        <circle cx="206" cy="92" r="0.9"/>
-        <circle cx="254" cy="48" r="1"/>
-        <circle cx="344" cy="136" r="0.8"/>
-        <circle cx="72" cy="170" r="0.9"/>
-        <circle cx="184" cy="150" r="1"/>
-      </g>
-      <circle cx="306" cy="92" r="92" fill="url(#moonGlow)"/>
-      <circle cx="306" cy="92" r="24" fill="#efe4c2"/>
-      <circle cx="300" cy="86" r="3.4" fill="#d0c29a" opacity=".5"/>
-      <circle cx="312" cy="98" r="4" fill="#d0c29a" opacity=".42"/>
-
-      <!-- 远山三层 + 雾 -->
-      <path d="M0 320 Q60 246 128 304 T264 286 T390 320 L390 470 L0 470 Z" fill="#0b1222"/>
-      <path d="M0 366 Q88 302 178 350 T320 338 T390 360 L390 510 L0 510 Z" fill="#070c18"/>
-      <path d="M0 410 Q104 364 214 402 T390 396 L390 560 L0 560 Z" fill="#04070e"/>
-      <path d="M0 336 Q96 316 194 336 T390 326 L390 386 L0 386 Z" fill="#8ea0c0" opacity=".08" filter="url(#soft)"/>
-
-      <!-- 写实老屋墙 -->
-      <path d="M50 296 L340 296 L328 512 L62 512 Z" fill="url(#wallG)"/>
-      <!-- 砖缝 -->
-      <g stroke="#0c0704" opacity=".5">
-        <path d="M58 330 L332 330" stroke-width="1.8"/>
-        <path d="M60 366 L330 366" stroke-width="1.8"/>
-        <path d="M61 402 L329 402" stroke-width="1.8"/>
-        <path d="M62 438 L328 438" stroke-width="1.8"/>
-        <path d="M63 474 L327 474" stroke-width="1.8"/>
-      </g>
-      <g stroke="#0c0704" opacity=".32">
-        <path d="M96 300 L90 506" stroke-width="1.1"/>
-        <path d="M152 298 L148 508" stroke-width="1.1"/>
-        <path d="M242 298 L246 508" stroke-width="1.1"/>
-        <path d="M296 300 L302 506" stroke-width="1.1"/>
-      </g>
-      <!-- 墙脚雪 -->
-      <path d="M58 498 Q104 490 152 498 T246 496 T332 500 L328 514 L62 514 Z" fill="#d3dcec" opacity=".32"/>
-
-      <!-- 写实屋顶：厚雪+瓦当+垂雪 -->
-      <path d="M16 298 Q44 258 84 248 Q195 206 306 248 Q346 258 374 298 L354 308 Q195 268 36 308 Z"
-            fill="url(#roofG)"/>
-      <path d="M36 308 Q70 300 100 306 Q140 298 178 306 Q220 298 258 306 Q300 300 354 308 Q300 320 258 314 Q220 322 178 316 Q140 324 100 316 Q70 322 36 308 Z"
-            fill="#eef3fc" opacity=".94"/>
-      <path d="M16 298 Q40 256 84 246 M374 298 Q350 256 306 246"
-            stroke="#f6f9ff" stroke-width="3.2" fill="none" opacity=".85" stroke-linecap="round"/>
-      <!-- 瓦垄 -->
-      <g stroke="#323b4f" stroke-width="2" opacity=".65">
-        <path d="M76 268 L72 294"/><path d="M114 256 L112 284"/><path d="M152 246 L150 276"/>
-        <path d="M195 240 L195 272"/><path d="M238 246 L240 276"/><path d="M276 256 L278 284"/>
-        <path d="M314 268 L318 294"/>
-      </g>
-      <!-- 瓦当 -->
-      <g fill="#7c89a2" opacity=".8">
-        <circle cx="52" cy="306" r="3.2"/><circle cx="90" cy="300" r="3"/>
-        <circle cx="130" cy="296" r="2.8"/><circle cx="172" cy="294" r="2.8"/>
-        <circle cx="214" cy="294" r="2.8"/><circle cx="256" cy="296" r="2.8"/>
-        <circle cx="296" cy="300" r="3"/><circle cx="334" cy="306" r="3.2"/>
-      </g>
-
-      <!-- 烟囱 + 烟 -->
-      <rect x="288" y="196" width="21" height="56" fill="#21140d"/>
-      <rect x="282" y="186" width="33" height="11" rx="2" fill="#93a0b8"/>
-      <path d="M282 186 Q298.5 178 315 186" stroke="#e8effa" stroke-width="3" fill="none" opacity=".85"/>
-      <path d="M298 180 Q288 156 304 140 Q316 124 304 102"
-            stroke="#c6d2e8" stroke-width="6" fill="none" opacity=".16" stroke-linecap="round" filter="url(#soft)"/>
-
-      <!-- 木窗 左 -->
-      <g>
-        <rect x="74" y="344" width="56" height="62" rx="2" fill="#100906" stroke="#5a3a1c" stroke-width="3"/>
-        <path d="M102 344 L102 406 M74 375 L130 375" stroke="#5a3a1c" stroke-width="2.2"/>
-        <rect x="82" y="352" width="17" height="17" fill="#ffbe66" opacity=".52"/>
-        <rect x="105" y="383" width="17" height="16" fill="#ffbe66" opacity=".4"/>
-        <rect x="105" y="352" width="17" height="17" fill="#ffbe66" opacity=".34"/>
-        <rect x="82" y="383" width="17" height="16" fill="#ffbe66" opacity=".34"/>
-        <rect x="74" y="344" width="56" height="62" fill="none" stroke="#c9a45c" stroke-width="1" opacity=".4"/>
-      </g>
-      <!-- 木窗 右 -->
-      <g>
-        <rect x="260" y="344" width="56" height="62" rx="2" fill="#100906" stroke="#5a3a1c" stroke-width="3"/>
-        <path d="M288 344 L288 406 M260 375 L316 375" stroke="#5a3a1c" stroke-width="2.2"/>
-        <rect x="268" y="352" width="17" height="17" fill="#ffbe66" opacity=".48"/>
-        <rect x="291" y="383" width="17" height="16" fill="#ffbe66" opacity=".36"/>
-        <rect x="291" y="352" width="17" height="17" fill="#ffbe66" opacity=".3"/>
-        <rect x="268" y="383" width="17" height="16" fill="#ffbe66" opacity=".34"/>
-        <rect x="260" y="344" width="56" height="62" fill="none" stroke="#c9a45c" stroke-width="1" opacity=".4"/>
-      </g>
-
-      <!-- 春联 -->
-      <rect x="146" y="332" width="19" height="118" rx="1.5" fill="#8a1017" stroke="#cfa857" stroke-width="1.1"/>
-      <rect x="225" y="332" width="19" height="118" rx="1.5" fill="#8a1017" stroke="#cfa857" stroke-width="1.1"/>
-      <g font-family="KaiTi,STKaiti,serif" font-size="10.5" fill="#ecd28b" text-anchor="middle">
-        <text x="155.5" y="350">岁</text><text x="155.5" y="370">岁</text><text x="155.5" y="390">平</text><text x="155.5" y="410">安</text><text x="155.5" y="430">福</text><text x="155.5" y="446">满</text><text x="155.5" y="458">门</text>
-        <text x="234.5" y="350">年</text><text x="234.5" y="370">年</text><text x="234.5" y="390">顺</text><text x="234.5" y="410">景</text><text x="234.5" y="430">财</text><text x="234.5" y="446">源</text><text x="234.5" y="458">广</text>
-      </g>
-
-      <!-- 灯笼（暗光） -->
-      <g>
-        <line x1="112" y1="304" x2="112" y2="334" stroke="#d4b063" stroke-width="1.1"/>
-        <ellipse cx="112" cy="352" rx="14" ry="18" fill="#8c1414"/>
-        <ellipse cx="112" cy="352" rx="7" ry="18" fill="#c33020" opacity=".62"/>
-        <rect x="106" y="331" width="12" height="4.5" rx="1" fill="#d4b063"/>
-        <rect x="106" y="370" width="12" height="4.5" rx="1" fill="#d4b063"/>
-        <line x1="112" y1="375" x2="112" y2="392" stroke="#d4b063" stroke-width="1.1"/>
-        <circle cx="112" cy="352" r="32" fill="url(#lampGlow)" opacity=".75"/>
-      </g>
-      <g>
-        <line x1="278" y1="304" x2="278" y2="334" stroke="#d4b063" stroke-width="1.1"/>
-        <ellipse cx="278" cy="352" rx="14" ry="18" fill="#8c1414"/>
-        <ellipse cx="278" cy="352" rx="7" ry="18" fill="#c33020" opacity=".62"/>
-        <rect x="272" y="331" width="12" height="4.5" rx="1" fill="#d4b063"/>
-        <rect x="272" y="370" width="12" height="4.5" rx="1" fill="#d4b063"/>
-        <line x1="278" y1="375" x2="278" y2="392" stroke="#d4b063" stroke-width="1.1"/>
-        <circle cx="278" cy="352" r="32" fill="url(#lampGlow)" opacity=".75"/>
-      </g>
-
-      <!-- 雪地：写实起伏+压痕 -->
-      <path d="M0 510 Q94 486 196 506 T390 500 L390 700 L0 700 Z" fill="url(#snowG)"/>
-      <path d="M0 546 Q104 526 204 540 T390 534" stroke="#8e9cb8" stroke-width="2" fill="none" opacity=".4"/>
-      <path d="M0 584 Q124 566 234 580 T390 574" stroke="#6d7a94" stroke-width="1.4" fill="none" opacity=".3"/>
-      <path d="M26 624 Q140 606 250 618 T390 612" stroke="#58647c" stroke-width="1.2" fill="none" opacity=".26"/>
-      <!-- 灯笼映雪 -->
-      <ellipse cx="112" cy="530" rx="26" ry="6" fill="#ffb65a" opacity=".1"/>
-      <ellipse cx="278" cy="530" rx="26" ry="6" fill="#ffb65a" opacity=".1"/>
-      <!-- 门内暖光映雪 -->
-      <ellipse cx="195" cy="566" rx="60" ry="12" fill="#ffc06a" opacity=".1"/>
-
-      <!-- 写实枯树 -->
-      <path d="M34 544 Q45 478 31 432 M31 458 Q56 437 68 408 M31 476 Q13 460 5 432 M47 496 Q66 478 75 456"
-            stroke="#150e08" stroke-width="5" fill="none" stroke-linecap="round"/>
-      <path d="M350 538 Q344 470 358 420 M358 454 Q333 429 318 398 M358 432 Q378 411 386 382 M356 472 Q374 459 386 463"
-            stroke="#150e08" stroke-width="5" fill="none" stroke-linecap="round"/>
-
-      <!-- 暗角 -->
-      <path d="M0 0 H390 V118 Q195 38 0 118 Z" fill="#020308" opacity=".5"/>
-      <path d="M0 700 V556 Q82 608 195 618 Q308 608 390 556 V700 Z" fill="#020308" opacity=".45"/>
-    </svg>
-
-    <button id="doorBtn" type="button" aria-label="推开大门">
-      <span class="door-void"></span>
-      <span class="door-panel left"></span>
-      <span class="door-panel right"></span>
-      <span class="door-fu">福</span>
-      <span class="door-knocker"></span>
-    </button>
-  </div>
-  <div id="doorGlow"></div>
-
-  <div id="scrollWrap">
+  <div id="scrollBox">
     <div class="scroll-rod"></div>
-    <div class="scroll-body">
-      <div class="scroll-main">跨年夜快乐</div>
-      <div class="scroll-sub">2027 · 新岁嘉平 · 岁岁安澜</div>
+    <div class="scroll-paper">
+      <div class="gold-text scroll-title">跨年夜快乐</div>
+      <div class="gold-text scroll-sub">2027 · 新岁嘉平 · 岁岁安澜</div>
+      <div class="gold-text scroll-verse">
+        <p>愿新岁胜旧岁，所求皆如愿，所行化坦途。</p>
+        <p>愿少年眼底有光，心中有山海，脚下有远方。</p>
+        <p>愿岁寒松柏不改翠，风霜雪雨皆作序。</p>
+        <p>愿此去前程似锦，归来仍是少年心。</p>
+        <p>愿山河无恙，人间皆安，灯火长明，诸事顺遂。</p>
+        <p>愿新年，胜旧年；愿所念，皆星河。</p>
+      </div>
       <div class="scroll-seal">跨年大吉</div>
     </div>
     <div class="scroll-rod"></div>
   </div>
+
+  <div id="guideRing"></div>
 </div>
 <script>
   let audioCtx = null;
@@ -544,9 +399,9 @@
     if (audioCtx.state === 'suspended') audioCtx.resume();
     return audioCtx;
   }
-  function tone(freq, dur, type, vol, slideTo) {
+  function tone(freq, dur, type, vol, slideTo, delay) {
     const ac = ensureAudio(); if (!ac) return;
-    const t = ac.currentTime;
+    const t = ac.currentTime + (delay || 0);
     const osc = ac.createOscillator(), gain = ac.createGain();
     osc.type = type || 'sine';
     osc.frequency.setValueAtTime(freq, t);
@@ -586,7 +441,6 @@
       tone(f/2, 0.22, 'sine', 0.06, f/2);
     }, i * 160));
   }
-  function sfxDoorOpen() { tone(140, 0.85, 'sawtooth', 0.08, 62); noiseBurst(0.75, 0.12, 480); }
   function sfxChime() {
     tone(660, 0.5, 'sine', 0.14, 990);
     setTimeout(() => tone(880, 0.6, 'sine', 0.12, 1320), 180);
@@ -604,23 +458,23 @@
   const canvas = document.getElementById('fxCanvas');
   const ctx = canvas.getContext('2d');
   let stars = [], sparks = [], rockets = [], fireworkTimer = null;
-  const MAX_SPARKS = 5000;
+  const MAX_SPARKS = 10000;
 
   function resize() {
     const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
     canvas.width = innerWidth * dpr; canvas.height = innerHeight * dpr;
     canvas.style.width = innerWidth + 'px'; canvas.style.height = innerHeight + 'px';
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    stars = Array.from({length: 140}, () => {
+    stars = Array.from({length: 160}, () => {
       const mag = Math.random();
       return {
         x: Math.random()*innerWidth,
-        y: Math.random()*innerHeight*0.78,
-        r: mag < 0.75 ? 0.5 + Math.random()*0.6 : 1.0 + Math.random()*0.9,
-        a: 0.25 + Math.random()*0.65,
+        y: Math.random()*innerHeight*0.82,
+        r: mag < 0.72 ? 0.4 + Math.random()*0.6 : 0.9 + Math.random()*0.9,
+        a: 0.18 + Math.random()*0.65,
         da: (Math.random() - .5)*.012,
-        twinkle: Math.random() < 0.35,
-        hue: Math.random() < .7 ? 210 + Math.random()*30 : 38 + Math.random()*18
+        twinkle: Math.random() < 0.4,
+        hue: Math.random() < .7 ? 208 + Math.random()*30 : 36 + Math.random()*18
       };
     });
   }
@@ -628,11 +482,11 @@
   resize();
 
   const PALETTES = [
-    [45, 35, 55],
+    [45, 38, 52],
     [0, 190, 300],
-    [280, 320, 200],
-    [48, 0, 30],
-    [200, 180, 50]
+    [285, 320, 205],
+    [48, 8, 30],
+    [200, 180, 45]
   ];
 
   function addSpark(p) { if (sparks.length < MAX_SPARKS) sparks.push(p); }
@@ -650,46 +504,46 @@
     const palette = PALETTES[Math.floor(Math.random()*PALETTES.length)];
     const kinds = ['peony','chrys','ring','willow','crackle','heart','palm'];
     const kind = kinds[Math.floor(Math.random()*kinds.length)];
-    const shrink = lightMode ? 0.7 : 1;
+    const shrink = lightMode ? 0.72 : 1;
 
-    for (let i = 0; i < 14; i++) {
-      addSpark({ x, y, vx: (Math.random()-.5)*2.2, vy: (Math.random()-.5)*2.2, life: 1, decay: .06, hue: palette[0], sat: 15, light: 98, size: 2.4 });
+    for (let i = 0; i < 18; i++) {
+      addSpark({ x, y, vx: (Math.random()-.5)*2.4, vy: (Math.random()-.5)*2.4, life: 1, decay: .06, hue: palette[0], sat: 12, light: 98, size: 2.6 });
     }
 
     if (kind === 'peony') {
-      const n = Math.floor(110*shrink), h = palette[0];
+      const n = Math.floor(180*shrink), h = palette[0];
       for (let i=0;i<n;i++){
-        const ang = Math.random()*Math.PI*2, spd = Math.pow(Math.random(), .55)*4.6 + 1.2;
-        addSpark({ x, y, vx: Math.cos(ang)*spd, vy: Math.sin(ang)*spd, life: 1, decay: .008 + Math.random()*.006, hue: (h+Math.random()*18-9+360)%360, sat: 95, light: 60 + Math.random()*20, size: 1.2 + Math.random()*1.2, drag: .982, grav: .034 });
+        const ang = Math.random()*Math.PI*2, spd = Math.pow(Math.random(), .55)*4.8 + 1.2;
+        addSpark({ x, y, vx: Math.cos(ang)*spd, vy: Math.sin(ang)*spd, life: 1, decay: .007 + Math.random()*.005, hue: (h+Math.random()*18-9+360)%360, sat: 96, light: 58 + Math.random()*22, size: 1.2 + Math.random()*1.2, drag: .982, grav: .034 });
       }
     } else if (kind === 'chrys') {
-      const n = Math.floor(120*shrink), h = palette[0];
+      const n = Math.floor(200*shrink), h = palette[0];
       for (let i=0;i<n;i++){
-        const ang = (Math.PI*2*i)/n + Math.random()*.08, spd = 1.8 + Math.random()*3.8;
-        addSpark({ x, y, vx: Math.cos(ang)*spd, vy: Math.sin(ang)*spd, life: 1, decay: .007 + Math.random()*.005, hue: (h+Math.random()*12-6+360)%360, sat: 100, light: 62, size: 1.2 + Math.random()*1.4, drag: .978, grav: .04 });
+        const ang = (Math.PI*2*i)/n + Math.random()*.08, spd = 1.8 + Math.random()*4.0;
+        addSpark({ x, y, vx: Math.cos(ang)*spd, vy: Math.sin(ang)*spd, life: 1, decay: .006 + Math.random()*.005, hue: (h+Math.random()*12-6+360)%360, sat: 100, light: 62, size: 1.2 + Math.random()*1.4, drag: .978, grav: .04 });
       }
     } else if (kind === 'ring') {
       for (let r=0;r<3;r++){
-        const h = palette[r % palette.length], spdBase = 1.6 + r*1.5, n = Math.floor(52*shrink);
+        const h = palette[r % palette.length], spdBase = 1.6 + r*1.5, n = Math.floor(80*shrink);
         for (let i=0;i<n;i++){
           const ang = (Math.PI*2*i)/n;
           addSpark({ x, y, vx: Math.cos(ang)*spdBase, vy: Math.sin(ang)*spdBase, life: 1, decay: .01, hue: h, sat: 95, light: 60, size: 1.1 + r*.4, drag: .98, grav: .028 });
         }
       }
     } else if (kind === 'willow') {
-      const n = Math.floor(90*shrink), h = palette[1];
+      const n = Math.floor(150*shrink), h = palette[1];
       for (let i=0;i<n;i++){
         const ang = Math.random()*Math.PI*2, spd = 1.0 + Math.random()*2.6;
-        addSpark({ x, y, vx: Math.cos(ang)*spd*.7, vy: Math.sin(ang)*spd*.7 + .8, life: 1, decay: .0045, hue: (h+Math.random()*16-8+360)%360, sat: 100, light: 60, size: 1.1 + Math.random()*1.1, drag: .992, grav: .085 });
+        addSpark({ x, y, vx: Math.cos(ang)*spd*.7, vy: Math.sin(ang)*spd*.7 + .8, life: 1, decay: .004, hue: (h+Math.random()*16-8+360)%360, sat: 100, light: 60, size: 1.1 + Math.random()*1.1, drag: .992, grav: .085 });
       }
     } else if (kind === 'crackle') {
-      const n = Math.floor(95*shrink), h = palette[0];
+      const n = Math.floor(160*shrink), h = palette[0];
       for (let i=0;i<n;i++){
-        const ang = Math.random()*Math.PI*2, spd = .6 + Math.random()*3.8;
+        const ang = Math.random()*Math.PI*2, spd = .6 + Math.random()*4.0;
         addSpark({ x, y, vx: Math.cos(ang)*spd, vy: Math.sin(ang)*spd, life: 1, decay: .02 + Math.random()*.02, hue: (h+Math.random()*30-15+360)%360, sat: 65, light: 78, size: .9 + Math.random()*1.6, drag: .975, grav: .03 });
       }
     } else if (kind === 'heart') {
-      const n = Math.floor(86*shrink), h = palette[2];
+      const n = Math.floor(130*shrink), h = palette[2];
       for (let i=0;i<n;i++){
         const t = (Math.PI*2*i)/n;
         const hx = 16*Math.pow(Math.sin(t),3);
@@ -697,12 +551,12 @@
         addSpark({ x, y, vx: hx*.13, vy: hy*.13, life: 1, decay: .009, hue: h, sat: 98, light: 62, size: 1.2 + Math.random()*.8, drag: .985, grav: .02 });
       }
     } else {
-      const n = Math.floor(10*shrink);
+      const n = Math.floor(16*shrink);
       for (let i=0;i<n;i++){
         const ang = -Math.PI/2 + (i - n/2)*.16 + (Math.random()-.5)*.05;
-        for (let j=0;j<6;j++){
-          const spd = 2.6 + Math.random()*2.2;
-          addSpark({ x, y, vx: Math.cos(ang)*spd, vy: Math.sin(ang)*spd, life: 1, decay: .006, hue: (palette[0]+Math.random()*14-7+360)%360, sat: 100, light: 62, size: 1.2 + Math.random()*1.2, drag: .986, grav: .062 });
+        for (let j=0;j<8;j++){
+          const spd = 2.6 + Math.random()*2.4;
+          addSpark({ x, y, vx: Math.cos(ang)*spd, vy: Math.sin(ang)*spd, life: 1, decay: .0055, hue: (palette[0]+Math.random()*14-7+360)%360, sat: 100, light: 62, size: 1.2 + Math.random()*1.2, drag: .986, grav: .062 });
         }
       }
     }
@@ -723,10 +577,10 @@
     for (const s of stars) {
       if (s.twinkle) {
         s.a += s.da;
-        if (s.a < .2 || s.a > .95) s.da *= -1;
+        if (s.a < .14 || s.a > .92) s.da *= -1;
       }
       ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI*2);
-      ctx.fillStyle = `hsla(${s.hue}, 40%, 92%, ${s.a})`;
+      ctx.fillStyle = `hsla(${s.hue}, 38%, 92%, ${s.a})`;
       if (s.r > 1.2) { ctx.shadowBlur = 4; ctx.shadowColor = `hsla(${s.hue}, 60%, 90%, .8)`; }
       ctx.fill(); ctx.shadowBlur = 0;
     }
@@ -740,15 +594,15 @@
       r.y = r.sy + (r.ty - r.sy) * ease;
 
       r.trail.push({ x: r.x, y: r.y });
-      if (r.trail.length > 8) r.trail.shift();
+      if (r.trail.length > 10) r.trail.shift();
       for (let j = 0; j < r.trail.length; j++) {
         const tr = r.trail[j], f = j / r.trail.length;
-        ctx.beginPath(); ctx.arc(tr.x, tr.y, 1.5*f + .4, 0, Math.PI*2);
-        ctx.fillStyle = `hsla(${r.hue}, 80%, 80%, ${0.22*f})`;
+        ctx.beginPath(); ctx.arc(tr.x, tr.y, 1.6*f + .4, 0, Math.PI*2);
+        ctx.fillStyle = `hsla(${r.hue}, 80%, 82%, ${0.24*f})`;
         ctx.fill();
       }
       ctx.beginPath(); ctx.arc(r.x, r.y, 2.2, 0, Math.PI*2);
-      ctx.fillStyle = `hsla(${r.hue}, 70%, 92%, .95)`;
+      ctx.fillStyle = `hsla(${r.hue}, 70%, 94%, .95)`;
       ctx.shadowBlur = 12; ctx.shadowColor = `hsl(${r.hue}, 100%, 75%)`;
       ctx.fill(); ctx.shadowBlur = 0;
 
@@ -784,9 +638,79 @@
         ctx.fill();
       }
     }
+
+    drawPlum();
     requestAnimationFrame(loop);
   }
   requestAnimationFrame(loop);
+
+  // ================= 第二幕梅花（已增亮） =================
+  const plumCanvas = document.getElementById('plumCanvas');
+  const pctx = plumCanvas.getContext('2d');
+  let plums = [];
+  let plumActive = false;
+  let plumStarted = 0;
+
+  function resizePlum() {
+    plumCanvas.width = innerWidth;
+    plumCanvas.height = innerHeight;
+  }
+  addEventListener('resize', () => { resizePlum(); resize(); });
+  resizePlum();
+
+  function initPlums() {
+    plums = [];
+    plumStarted = performance.now();
+    for (let i = 0; i < 36; i++) {
+      plums.push({
+        x: Math.random() * innerWidth,
+        y: Math.random() * innerHeight * 0.92 + 16,
+        r: 8 + Math.random() * 14,
+        rot: Math.random() * Math.PI,
+        born: plumStarted + Math.random() * 2200,
+        hue: Math.random() < .55 ? 348 : 6,
+        petals: 5,
+        alpha: 0.85 + Math.random() * 0.15
+      });
+    }
+  }
+
+  function drawPlum() {
+    if (!plumActive) return;
+    pctx.clearRect(0, 0, innerWidth, innerHeight);
+    const now = performance.now();
+
+    for (const p of plums) {
+      const t = (now - p.born) / 1200;
+      if (t <= 0) continue;
+      const grow = Math.min(1, t);
+      const r = p.r * (0.4 + 0.6 * grow);
+      const alpha = p.alpha * grow;
+
+      pctx.save();
+      pctx.translate(p.x, p.y);
+      pctx.rotate(p.rot);
+
+      for (let k = 0; k < p.petals; k++) {
+        const ang = (Math.PI * 2 * k) / p.petals;
+        pctx.save();
+        pctx.rotate(ang);
+        pctx.beginPath();
+        pctx.ellipse(0, -r * 0.55, r * 0.36, r * 0.6, 0, 0, Math.PI * 2);
+        pctx.fillStyle = `hsla(${p.hue}, 88%, 62%, ${alpha})`;
+        pctx.shadowBlur = 14;
+        pctx.shadowColor = `hsla(${p.hue}, 95%, 65%, ${alpha * .8})`;
+        pctx.fill();
+        pctx.restore();
+      }
+      pctx.beginPath();
+      pctx.arc(0, 0, r * 0.18, 0, Math.PI * 2);
+      pctx.fillStyle = `hsla(46, 100%, 78%, ${alpha})`;
+      pctx.fill();
+
+      pctx.restore();
+    }
+  }
  const startScreen = document.getElementById('startScreen');
   const fireworkIntro = document.getElementById('fireworkIntro');
   const introTitle = document.getElementById('introTitle');
@@ -795,22 +719,28 @@
   const hint = document.getElementById('hint');
   const blessingEl = document.getElementById('blessing');
   const stage2 = document.getElementById('stage2');
-  const doorBtn = document.getElementById('doorBtn');
-  const scrollWrap = document.getElementById('scrollWrap');
+  const scrollBox = document.getElementById('scrollBox');
+  const guideRing = document.getElementById('guideRing');
   const starBtn = document.getElementById('starBtn');
 
-  const introLines = ["李某历经不下八十次碰壁","亲手搓出来的小网址","跨年夜快乐"];
+  // 开场：左上角两行小字 + 中间跨年夜快乐
+  const cornerBox = document.createElement('div');
+  cornerBox.className = 'intro-corner';
+  cornerBox.innerHTML = '<div>制作人：李</div><div>12小时可见</div>';
+  fireworkIntro.appendChild(cornerBox);
+
+  const centerTitle = document.createElement('div');
+  centerTitle.className = 'intro-center';
+  const mainLine = "跨年夜快乐";
   let charIdx = 0;
-  introLines.forEach((line, i) => {
-    [...line].forEach(ch => {
-      const span = document.createElement('span');
-      span.textContent = ch;
-      span.style.animationDelay = (50 + charIdx * 24) + 'ms';
-      charIdx++;
-      introTitle.appendChild(span);
-    });
-    if (i < introLines.length - 1) introTitle.appendChild(document.createElement('br'));
+  [...mainLine].forEach(ch => {
+    const span = document.createElement('span');
+    span.textContent = ch;
+    span.style.animationDelay = (50 + charIdx * 28) + 'ms';
+    charIdx++;
+    centerTitle.appendChild(span);
   });
+  introTitle.appendChild(centerTitle);
 
   let started = false;
 
@@ -913,7 +843,7 @@
   }
 
   const shapeStyles = ['4px','999px','2px','10px 2px 10px 2px','50%'];
-  const fonts = ['"KaiTi","STKaiti",serif','"SimSun",serif','"LiSu","STLiti",serif'];
+  const fonts = ['"KaiTi","STKaiti","FangSong",serif','"FangSong",serif','"LiSu","STLiti",serif'];
   const btnTexts = ['启岁','祈福','展卷','迎春','点灯','生辉','纳吉','添福'];
 
   function randomBtn() {
@@ -971,7 +901,7 @@
     randomBtn();
   });
 
-  let doorClicked = false;
+  let scrollOpened = false;
 
   function enterVillage() {
     mainScene.classList.remove('show');
@@ -980,55 +910,36 @@
     btn.style.display = 'none';
     hint.classList.remove('show');
     if (fireworkTimer) { clearInterval(fireworkTimer); fireworkTimer = null; }
+
     stage2.classList.add('show');
-    sfxCaiShenIntro();
-
-    for (let i = 0; i < 26; i++) {
-      setTimeout(() => {
-        const s = document.createElement('div');
-        s.className = 'snowFlake';
-        s.textContent = Math.random() > .5 ? '❄' : '✦';
-        s.style.left = Math.random()*100 + 'vw';
-        s.style.fontSize = (10 + Math.random()*10) + 'px';
-        s.style.animationDuration = (4 + Math.random()*5) + 's';
-        document.body.appendChild(s);
-        setTimeout(() => s.remove(), 9500);
-      }, i * 260);
-    }
-  }
-
-  function spawnGoldDust() {
-    for (let i = 0; i < 24; i++) {
-      setTimeout(() => {
-        const d = document.createElement('div');
-        d.className = 'goldDust';
-        d.style.left = Math.random() * 100 + 'vw';
-        d.style.animationDuration = (2.2 + Math.random() * 2.4) + 's';
-        document.body.appendChild(d);
-        setTimeout(() => d.remove(), 5000);
-      }, i * 70);
-    }
-  }
-
-  function openDoor() {
-    if (doorClicked) return;
-    doorClicked = true;
-    sfxDoorOpen();
-    doorBtn.classList.add('open');
-    stage2.classList.add('zoom');
+    plumActive = true;
+    initPlums();
 
     setTimeout(() => {
-      scrollWrap.classList.add('show');
+      scrollBox.classList.add('show');
       sfxChime();
-      spawnGoldDust();
-      multiRockets(innerWidth * 0.5, innerHeight * 0.4, 3, false);
-      setTimeout(() => multiRockets(innerWidth * 0.25, innerHeight * 0.3, 2, false), 360);
-      setTimeout(() => multiRockets(innerWidth * 0.75, innerHeight * 0.3, 2, false), 720);
-    }, 860);
+    }, 300);
+
+    setTimeout(() => {
+      guideRing.classList.add('show');
+    }, 1200);
   }
 
-  doorBtn.addEventListener('click', openDoor);
-  doorBtn.addEventListener('touchend', e => { e.preventDefault(); openDoor(); }, {passive:false});
+  function openScroll() {
+    if (scrollOpened) return;
+    scrollOpened = true;
+    guideRing.classList.remove('show');
+    scrollBox.classList.add('opened');
+    ensureAudio();
+    sfxChime();
+
+    multiRockets(innerWidth * 0.5, innerHeight * 0.3, 2, false);
+    setTimeout(() => multiRockets(innerWidth * 0.25, innerHeight * 0.28, 1, false), 400);
+    setTimeout(() => multiRockets(innerWidth * 0.75, innerHeight * 0.28, 1, false), 760);
+  }
+
+  scrollBox.addEventListener('click', openScroll);
+  scrollBox.addEventListener('touchend', e => { e.preventDefault(); openScroll(); }, {passive:false});
 </script>
 </body>
 </html>
